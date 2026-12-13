@@ -1,0 +1,53 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <meta name="theme-color" content="#07111f" />
+    <title>Calculus | Math Lab</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link
+      href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700&family=IBM+Plex+Mono:wght@400;500;600&family=Space+Grotesk:wght@400;500;600;700&display=swap"
+      rel="stylesheet"
+    />
+    <link rel="stylesheet" href="style.css" />
+  </head>
+  <body>
+    <nav aria-label="Main navigation">
+      <a class="brand" href="index.html" aria-label="Math Lab home">
+        <span class="brand-mark">M</span><span>Math Lab</span>
+      </a>
+      <div class="nav-links">
+        <a href="index.html">Home</a>
+        <a href="solve.html">Solve</a>
+        <a href="graph.html">Graph</a>
+        <a href="calculus.html" aria-current="page">Calculus</a>
+        <a href="statistics.html">Statistics</a>
+      </div>
+    </nav>
+    <main>
+      <header class="tool-heading">
+        <span class="eyebrow">Calculus workshop</span>
+        <h1>Explore what changes.</h1>
+        <p>Differentiate, simplify, or estimate a definite integral.</p>
+      </header>
+      <label for="f">Expression in x</label>
+      <input id="f" value="x³ + 2x² - x" />
+      <div class="row">
+        <button id="der">Differentiate</button
+        ><button id="sim">Simplify</button>
+      </div>
+      <div class="row">
+        <label>From <input id="a" value="0" /></label
+        ><label>To <input id="b" value="2" /></label
+        ><button id="int">Integrate</button>
+      </div>
+      <pre id="out" aria-live="polite"></pre>
+    </main>
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/mathjs/11.8.0/math.min.js"></script>
+    <script src="common.js"></script>
+    <script src="calculus.js"></script>
+    <script src="ai-widget.js"></script>
+  </body>
+</html>

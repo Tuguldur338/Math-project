@@ -1,0 +1,146 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <meta name="theme-color" content="#07111f" />
+    <title>Graph | Math Lab</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link
+      href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700&family=IBM+Plex+Mono:wght@400;500;600&family=Space+Grotesk:wght@400;500;600;700&display=swap"
+      rel="stylesheet"
+    />
+    <link rel="stylesheet" href="style.css" />
+  </head>
+  <body>
+    <nav aria-label="Main navigation">
+      <a class="brand" href="index.html" aria-label="Math Lab home">
+        <span class="brand-mark">M</span><span>Math Lab</span>
+      </a>
+      <div class="nav-links">
+        <a href="index.html">Home</a>
+        <a href="solve.html">Solve</a>
+        <a href="graph.html" aria-current="page">Graph</a>
+        <a href="calculus.html">Calculus</a>
+        <a href="statistics.html">Statistics</a>
+      </div>
+    </nav>
+    <main>
+      <header class="tool-heading graph-heading">
+        <span class="eyebrow">Function explorer</span>
+        <h1>See the shape of an idea.</h1>
+        <p>
+          Plot equations, explore their intersections, and inspect exact
+          coordinates.
+        </p>
+      </header>
+      <div class="graph">
+        <aside>
+          <label for="list"
+            >Equations <span class="hint">(one per line)</span></label
+          >
+          <div class="equation-editor">
+            <pre id="line-numbers" aria-hidden="true"></pre>
+            <textarea
+              id="list"
+              rows="6"
+              spellcheck="false"
+              aria-label="Equations, one per line"
+            >
+y = x² - 4
+y = sin(x)
+x² + y² = 25</textarea
+            >
+          </div>
+          <button id="draw">Draw graph</button>
+          <button
+            id="line-tool"
+            class="secondary-button"
+            type="button"
+            aria-pressed="false"
+          >
+            Draw a line
+          </button>
+          <button id="clear-equations" class="secondary-button">
+            Clear equations
+          </button>
+          <button id="in">Zoom in</button> <button id="out">Zoom out</button>
+          <button id="reset">Reset view</button>
+          <ul id="legend"></ul>
+          <p id="pos" class="hint">
+            Drag to move. Scroll or use the buttons to zoom.
+          </p>
+        </aside>
+        <div class="plot-wrap">
+          <canvas id="board"></canvas>
+          <output id="cursor-coordinates" class="coordinate-readout">
+            Move over the graph to see x and y
+          </output>
+        </div>
+      </div>
+    </main>
+    <dialog
+      id="equation-dialog"
+      class="manage-dialog"
+      aria-labelledby="dialog-title"
+    >
+      <header class="dialog-heading">
+        <div>
+          <span class="eyebrow">Manage graph</span>
+          <h2 id="dialog-title">Remove equations</h2>
+        </div>
+        <button
+          id="close-dialog"
+          class="icon-button"
+          type="button"
+          aria-label="Close dialog"
+        >
+          ×
+        </button>
+      </header>
+      <p class="dialog-warning">
+        Deletions can’t be undone. Choose to remove individual lines or the
+        whole list.
+      </p>
+      <div class="dialog-options">
+        <button id="delete-line-mode" class="secondary-button" type="button">
+          Delete line by line
+        </button>
+        <button id="delete-whole-mode" class="secondary-button" type="button">
+          Delete whole graph
+        </button>
+      </div>
+      <section id="delete-line-panel" hidden>
+        <h3>Choose a line to remove</h3>
+        <ul id="delete-line-list" class="delete-line-list"></ul>
+      </section>
+      <section id="delete-whole-panel" hidden>
+        <p class="danger-notice">
+          This will remove every equation from the editor and graph.
+        </p>
+        <div class="dialog-actions">
+          <button
+            id="cancel-delete-whole"
+            class="secondary-button"
+            type="button"
+          >
+            Go back
+          </button>
+          <button id="confirm-delete-whole" class="danger-button" type="button">
+            Delete all equations
+          </button>
+        </div>
+      </section>
+      <footer class="dialog-footer">
+        <button id="cancel-dialog" class="secondary-button" type="button">
+          Close
+        </button>
+      </footer>
+    </dialog>
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/mathjs/11.8.0/math.min.js"></script>
+    <script src="common.js"></script>
+    <script src="graph.js"></script>
+    <script src="ai-widget.js"></script>
+  </body>
+</html>

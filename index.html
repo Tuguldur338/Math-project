@@ -1,0 +1,112 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <meta name="theme-color" content="#07111f" />
+    <title>Home | Math Lab</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link
+      href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700&family=IBM+Plex+Mono:wght@400;500;600&family=Space+Grotesk:wght@400;500;600;700&display=swap"
+      rel="stylesheet"
+    />
+    <link rel="stylesheet" href="style.css" />
+  </head>
+  <body>
+    <nav aria-label="Main navigation">
+      <a class="brand" href="index.html" aria-label="Math Lab home">
+        <span class="brand-mark">M</span>
+        <span>Math Lab</span>
+      </a>
+      <div class="nav-links">
+        <a href="index.html" aria-current="page">Home</a>
+        <a href="solve.html">Solve</a>
+        <a href="graph.html">Graph</a>
+        <a href="calculus.html">Calculus</a>
+        <a href="statistics.html">Statistics</a>
+      </div>
+    </nav>
+    <main class="home-main">
+      <section class="hero">
+        <div class="hero-copy">
+          <span class="eyebrow">Your mathematical workspace</span>
+          <h1>Make the difficult feel <em>beautifully simple.</em></h1>
+          <p>
+            Explore equations, visualize functions, unlock calculus, and make
+            sense of data—all in one focused workspace.
+          </p>
+        </div>
+        <div class="hero-orbit" aria-hidden="true">
+          <div class="orbit-ring ring-one"></div>
+          <div class="orbit-ring ring-two"></div>
+          <div class="orbit-core">x²</div>
+          <span class="formula formula-one">∫</span>
+          <span class="formula formula-two">π</span>
+          <span class="formula formula-three">∞</span>
+        </div>
+      </section>
+      <div class="section-heading">
+        <span>Choose a tool</span>
+        <span class="heading-line"></span>
+      </div>
+      <ul class="paths">
+        <li>
+          <a href="solve.html">
+            <span class="card-icon">=</span>
+            <span class="card-copy">
+              <strong>Solve an equation</strong>
+              <span
+                >Linear, quadratic, trigonometric and more, plus plain
+                arithmetic.</span
+              >
+            </span>
+            <span class="card-arrow">↗</span>
+          </a>
+        </li>
+        <li>
+          <a href="graph.html">
+            <span class="card-icon graph-icon">⌁</span>
+            <span class="card-copy">
+              <strong>Draw graphs</strong>
+              <span
+                >Plot several equations, then drag and zoom without
+                limits.</span
+              >
+            </span>
+            <span class="card-arrow">↗</span>
+          </a>
+        </li>
+        <li>
+          <a href="calculus.html">
+            <span class="card-icon calculus-icon">∫</span>
+            <span class="card-copy">
+              <strong>Calculus and algebra</strong>
+              <span
+                >Derivatives, definite integrals and simplifying
+                expressions.</span
+              >
+            </span>
+            <span class="card-arrow">↗</span>
+          </a>
+        </li>
+        <li>
+          <a href="statistics.html">
+            <span class="card-icon statistics-icon">σ</span>
+            <span class="card-copy">
+              <strong>Statistics and probability</strong>
+              <span
+                >Summarize data, measure spread, and explore event
+                probabilities.</span
+              >
+            </span>
+            <span class="card-arrow">↗</span>
+          </a>
+        </li>
+      </ul>
+    </main>
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/mathjs/11.8.0/math.min.js"></script>
+    <script src="common.js"></script>
+    <script src="ai-widget.js"></script>
+  </body>
+</html>

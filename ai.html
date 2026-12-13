@@ -1,0 +1,134 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <meta name="theme-color" content="#07111f" />
+    <title>AI Tutor | Math Lab</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link
+      href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700&family=IBM+Plex+Mono:wght@400;500;600&family=Space+Grotesk:wght@400;500;600;700&display=swap"
+      rel="stylesheet"
+    />
+    <link rel="stylesheet" href="style.css" />
+  </head>
+  <body>
+    <nav aria-label="Main navigation">
+      <a class="brand" href="index.html" aria-label="Math Lab home">
+        <span class="brand-mark">M</span><span>Math Lab</span>
+      </a>
+      <div class="nav-links">
+        <a href="index.html">Home</a>
+        <a href="solve.html">Solve</a>
+        <a href="graph.html">Graph</a>
+        <a href="calculus.html">Calculus</a>
+        <a href="statistics.html">Statistics</a>
+        <a href="ai.html" aria-current="page">AI Tutor</a>
+      </div>
+    </nav>
+    <main class="ai-main">
+      <header class="tool-heading">
+        <span class="eyebrow">Your personal math tutor</span>
+        <h1>Learn the why, not just the answer.</h1>
+        <p>
+          Ask a question, share your working, or get a nudge in the right
+          direction.
+        </p>
+      </header>
+      <div class="ai-layout">
+        <section class="ai-chat-card" aria-label="Tutor conversation">
+          <div class="ai-chat-toolbar">
+            <label for="help-mode">
+              How should the tutor help?
+              <select id="help-mode">
+                <option value="explain">Explain step by step</option>
+                <option value="hint">Give me a hint</option>
+                <option value="check">Check my work</option>
+                <option value="solve">Show a full solution</option>
+              </select>
+            </label>
+            <button id="new" class="secondary-button" type="button">
+              New chat
+            </button>
+          </div>
+          <div
+            id="conversation"
+            class="conversation"
+            role="log"
+            aria-live="polite"
+            aria-relevant="additions text"
+            aria-label="Conversation"
+          >
+            <article class="chat-message tutor-message">
+              <span class="message-author">Math Lab tutor</span>
+              <p>
+                Hi! What are you working on? I can explain a concept, give a
+                hint, check your work, or walk through a solution.
+              </p>
+            </article>
+          </div>
+          <form id="chat-form" class="chat-form">
+            <label for="question">Your question</label>
+            <textarea
+              id="question"
+              rows="3"
+              maxlength="4000"
+              placeholder="For example: Why does the quadratic formula work?"
+            ></textarea>
+            <input id="question-image" type="file" accept="image/*" capture="environment" hidden />
+            <div class="ai-attachment-controls">
+              <button id="attach-image" class="ai-attachment-button" type="button">
+                Add a photo
+              </button>
+              <span class="ai-attachment-note">Photos are sent to Gemini. Avoid private details.</span>
+            </div>
+            <div id="image-preview" class="ai-image-preview" hidden></div>
+            <div class="chat-form-footer">
+              <p id="chat-status" class="hint" role="status">
+                Press Ctrl+Enter to send. Enter adds a new line.
+              </p>
+              <button id="ask" type="submit">
+                Ask tutor <span aria-hidden="true">↗</span>
+              </button>
+            </div>
+          </form>
+        </section>
+        <aside class="ai-sidebar">
+          <span class="eyebrow">Quick starts</span>
+          <button
+            type="button"
+            class="prompt-chip"
+            data-prompt="Can you explain why the derivative of x² is 2x?"
+          >
+            Explain a concept <span>↗</span>
+          </button>
+          <button
+            type="button"
+            class="prompt-chip"
+            data-prompt="Give me one hint for solving 2x + 5 = 17. Don't give the answer yet."
+          >
+            Get a gentle hint <span>↗</span>
+          </button>
+          <button
+            type="button"
+            class="prompt-chip"
+            data-prompt="Check my work: I solved 3x - 4 = 11 by adding 4 to get 3x = 15, then dividing by 3 to get x = 5."
+          >
+            Check some working <span>↗</span>
+          </button>
+          <div class="ai-note">
+            <strong>Built for learning</strong>
+            <p>
+              The tutor remembers recent messages in this chat. Start a new chat
+              to clear its context.
+            </p>
+            <p>AI can make mistakes—verify important results.</p>
+          </div>
+        </aside>
+      </div>
+    </main>
+    <script src="ai.js"></script>
+    <script src="ai-widget.js"></script>
+  </body>
+</html>

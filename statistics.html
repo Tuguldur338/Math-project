@@ -1,0 +1,259 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <meta name="theme-color" content="#07111f" />
+    <title>Statistics | Math Lab</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link
+      href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700&family=IBM+Plex+Mono:wght@400;500;600&family=Space+Grotesk:wght@400;500;600;700&display=swap"
+      rel="stylesheet"
+    />
+    <link rel="stylesheet" href="style.css" />
+  </head>
+  <body>
+    <nav aria-label="Main navigation">
+      <a class="brand" href="index.html" aria-label="Math Lab home">
+        <span class="brand-mark">M</span><span>Math Lab</span>
+      </a>
+      <div class="nav-links">
+        <a href="index.html">Home</a>
+        <a href="solve.html">Solve</a>
+        <a href="graph.html">Graph</a>
+        <a href="calculus.html">Calculus</a>
+        <a href="statistics.html" aria-current="page">Statistics</a>
+      </div>
+    </nav>
+    <main class="statistics-main">
+      <header class="tool-heading">
+        <span class="eyebrow">Data &amp; chance</span>
+        <h1>Find the signal in your numbers.</h1>
+        <p>
+          Explore the shape and spread of a dataset, then calculate
+          probabilities for events and common distributions.
+        </p>
+      </header>
+
+      <div class="statistics-grid">
+        <section
+          class="stats-panel stats-panel-wide"
+          aria-labelledby="data-title"
+        >
+          <div class="stats-panel-heading">
+            <span class="stats-index">01</span>
+            <div>
+              <h2 id="data-title">Descriptive statistics</h2>
+              <p>
+                Paste a list of values, separated by commas, spaces, or new
+                lines.
+              </p>
+            </div>
+          </div>
+          <form id="dataset-form" class="stats-form">
+            <label for="dataset">Your data</label>
+            <textarea id="dataset" rows="3" spellcheck="false">
+12, 15, 18, 18, 20, 22, 25</textarea
+            >
+            <button type="submit">Analyze data</button>
+          </form>
+          <output id="dataset-results" class="stats-output" aria-live="polite">
+            Your summary will appear here.
+          </output>
+        </section>
+
+        <section class="stats-panel" aria-labelledby="event-title">
+          <div class="stats-panel-heading">
+            <span class="stats-index">02</span>
+            <div>
+              <h2 id="event-title">Single-event probability</h2>
+              <p>
+                For equally likely outcomes, compare favorable outcomes with all
+                outcomes.
+              </p>
+            </div>
+          </div>
+          <form id="event-form" class="stats-form">
+            <div class="stats-input-pair">
+              <label>
+                Favorable outcomes
+                <input
+                  id="favorable"
+                  type="number"
+                  min="0"
+                  step="1"
+                  value="1"
+                />
+              </label>
+              <label>
+                Total outcomes
+                <input
+                  id="total-outcomes"
+                  type="number"
+                  min="1"
+                  step="1"
+                  value="6"
+                />
+              </label>
+            </div>
+            <button type="submit">Calculate probability</button>
+          </form>
+          <output id="event-results" class="stats-output" aria-live="polite">
+            Enter outcome counts to find P(A) and its complement.
+          </output>
+        </section>
+
+        <section class="stats-panel" aria-labelledby="compound-title">
+          <div class="stats-panel-heading">
+            <span class="stats-index">03</span>
+            <div>
+              <h2 id="compound-title">Combined events</h2>
+              <p>
+                Use the addition rule to find the probability that A or B
+                occurs.
+              </p>
+            </div>
+          </div>
+          <form id="compound-form" class="stats-form">
+            <div class="stats-input-pair">
+              <label>
+                P(A)
+                <input
+                  id="prob-a"
+                  type="number"
+                  min="0"
+                  max="1"
+                  step="any"
+                  value="0.5"
+                />
+              </label>
+              <label>
+                P(B)
+                <input
+                  id="prob-b"
+                  type="number"
+                  min="0"
+                  max="1"
+                  step="any"
+                  value="0.4"
+                />
+              </label>
+            </div>
+            <label class="check-row">
+              <input id="independent-events" type="checkbox" checked />
+              Events are independent
+            </label>
+            <label>
+              P(A and B)
+              <input
+                id="prob-both"
+                type="number"
+                min="0"
+                max="1"
+                step="any"
+                value="0.2"
+                disabled
+              />
+            </label>
+            <button type="submit">Calculate combined probability</button>
+          </form>
+          <output id="compound-results" class="stats-output" aria-live="polite">
+            Choose whether events are independent, then calculate.
+          </output>
+        </section>
+
+        <section class="stats-panel" aria-labelledby="binomial-title">
+          <div class="stats-panel-heading">
+            <span class="stats-index">04</span>
+            <div>
+              <h2 id="binomial-title">Binomial distribution</h2>
+              <p>
+                Find the chance of exactly k successes in n independent trials.
+              </p>
+            </div>
+          </div>
+          <form id="binomial-form" class="stats-form">
+            <div class="stats-input-pair">
+              <label>
+                Trials (n)
+                <input
+                  id="trials"
+                  type="number"
+                  min="0"
+                  max="2000"
+                  step="1"
+                  value="10"
+                />
+              </label>
+              <label>
+                Success chance (p)
+                <input
+                  id="success-probability"
+                  type="number"
+                  min="0"
+                  max="1"
+                  step="any"
+                  value="0.5"
+                />
+              </label>
+            </div>
+            <label>
+              Successes (k)
+              <input
+                id="successes"
+                type="number"
+                min="0"
+                max="10"
+                step="1"
+                value="3"
+              />
+            </label>
+            <button type="submit">Calculate binomial probability</button>
+          </form>
+          <output id="binomial-results" class="stats-output" aria-live="polite">
+            Set n, p, and k to calculate the binomial probabilities.
+          </output>
+        </section>
+
+        <section class="stats-panel" aria-labelledby="normal-title">
+          <div class="stats-panel-heading">
+            <span class="stats-index">05</span>
+            <div>
+              <h2 id="normal-title">Normal distribution</h2>
+              <p>Estimate the area below a value for a normal distribution.</p>
+            </div>
+          </div>
+          <form id="normal-form" class="stats-form">
+            <div class="stats-input-pair">
+              <label>
+                Mean (μ)
+                <input id="normal-mean" type="number" step="any" value="0" />
+              </label>
+              <label>
+                Standard deviation (σ)
+                <input
+                  id="normal-sd"
+                  type="number"
+                  min="0"
+                  step="any"
+                  value="1"
+                />
+              </label>
+            </div>
+            <label>
+              Value (x)
+              <input id="normal-x" type="number" step="any" value="1.96" />
+            </label>
+            <button type="submit">Calculate normal probability</button>
+          </form>
+          <output id="normal-results" class="stats-output" aria-live="polite">
+            Enter μ, σ, and x to estimate P(X ≤ x).
+          </output>
+        </section>
+      </div>
+    </main>
+    <script src="statistics.js"></script>
+    <script src="ai-widget.js"></script>
+  </body>
+</html>
