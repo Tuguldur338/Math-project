@@ -2,6 +2,14 @@ const http = require("http");
 const fs = require("fs");
 const path = require("path");
 
+if (typeof process.loadEnvFile === "function") {
+  try {
+    process.loadEnvFile(path.join(__dirname, ".env.local"));
+  } catch (error) {
+    if (error.code !== "ENOENT") throw error;
+  }
+}
+
 const KEY = process.env.GEMINI_API_KEY;
 const MAX_BODY_BYTES = 6000000;
 const MAX_MESSAGES = 20;
