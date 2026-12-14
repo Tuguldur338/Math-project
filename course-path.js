@@ -12,6 +12,25 @@ window.initCoursePath = function initCoursePath({
   const chapterList = $("course-chapters");
   const itemList = $("course-items");
   const entriesOf = (chapter) => chapter.formulas || chapter.items || [];
+  const levelRank = (level = "Core") => {
+    const normalized = level.toLowerCase().trim();
+    if (normalized === "core / extension") return 1;
+    if (/\b(core|gcse|igcse)\b/.test(normalized)) return 0;
+    if (/\b(as|a-level|extension)\b/.test(normalized)) return 2;
+    return 1;
+  };
+  const orderedChapters = chapters
+    .map((chapter, index) => {
+      const levels = entriesOf(chapter).map(
+        (entry) => entry[4] || chapter.level || "Core",
+      );
+      const rank = levels.length
+        ? Math.min(...levels.map(levelRank))
+        : levelRank(chapter.level);
+      return { chapter, index, rank };
+    })
+    .sort((left, right) => left.rank - right.rank || left.index - right.index)
+    .map(({ chapter }) => chapter);
   let activeChapterId = "";
 
   if (!chapters.length) throw new Error(`${name} course path has no chapters.`);
@@ -35,7 +54,7 @@ window.initCoursePath = function initCoursePath({
   function getMatchingChapters() {
     const query = searchInput.value.trim().toLowerCase();
     const category = categorySelect.value;
-    return chapters.filter((chapter) => {
+    return orderedChapters.filter((chapter) => {
       if (category !== "all" && chapter.category !== category) return false;
       if (!query) return true;
       const searchable = [
@@ -107,7 +126,7 @@ window.initCoursePath = function initCoursePath({
       button.setAttribute("aria-current", String(chapter.id === activeChapterId));
       const number = document.createElement("span");
       number.className = "course-chapter-link-number";
-      number.textContent = String(chapters.indexOf(chapter) + 1).padStart(2, "0");
+      number.textContent = String(orderedChapters.indexOf(chapter) + 1).padStart(2, "0");
       const title = document.createElement("span");
       title.textContent = chapter.title;
       button.append(number, title);
@@ -136,7 +155,7 @@ window.initCoursePath = function initCoursePath({
 
     $("course-category-label").textContent = chapter.category;
     $("course-number").textContent =
-      `CHAPTER ${String(chapters.indexOf(chapter) + 1).padStart(2, "0")}`;
+      `CHAPTER ${String(orderedChapters.indexOf(chapter) + 1).padStart(2, "0")}`;
     $("course-title").textContent = chapter.title;
     $("course-summary").textContent = chapter.summary;
     $("course-position").textContent = `${matchIndex + 1} of ${matches.length}`;
@@ -165,12 +184,12 @@ window.initCoursePath = function initCoursePath({
     const pathId = currentPath.startsWith(`${basePath}/`)
       ? decodeURIComponent(currentPath.slice(basePath.length + 1))
       : "";
-    if (chapters.some((chapter) => chapter.id === pathId)) {
+    if (orderedChapters.some((chapter) => chapter.id === pathId)) {
       selectChapter(pathId);
       return;
     }
     if (currentPath !== basePath) history.replaceState(null, "", basePath);
-    selectChapter(chapters[0].id);
+    selectChapter(orderedChapters[0].id);
   }
 
   searchInput.addEventListener("input", render);
