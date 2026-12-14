@@ -14,7 +14,7 @@
     />
     <link rel="stylesheet" href="style.css" />
   </head>
-  <body>
+  <body class="graph-page">
     <nav aria-label="Main navigation">
       <a class="brand" href="index.html" aria-label="Math Lab home">
         <img class="brand-mark-image" src="/favicon.svg?v=2" alt="" /><span>Math Lab</span>
@@ -31,24 +31,31 @@
         <a href="ai.html">AI Tutor</a>
       </div>
     </nav>
-    <main>
+    <main class="graph-main">
       <header class="tool-heading graph-heading">
-        <span class="eyebrow">Function explorer</span>
-        <h1>See the shape of an idea.</h1>
-        <p>
-          Plot equations, explore their intersections, and inspect exact
-          coordinates.
-        </p>
-        <a class="tool-path-link" href="Mathematics/">Explore the Mathematics path ↗</a>
+        <div class="graph-heading-copy">
+          <span class="eyebrow">Interactive function studio</span>
+          <h1>See the shape of an idea.</h1>
+          <p>
+            Plot equations, discover their intersections, and read every
+            coordinate straight from the graph.
+          </p>
+        </div>
+        <a class="tool-path-link" href="Mathematics/"
+          >Explore the Mathematics path <span aria-hidden="true">↗</span></a
+        >
       </header>
       <div class="graph">
-        <aside>
+        <aside class="graph-sidebar" aria-label="Graph controls and results">
           <div class="graph-editor-heading">
-            <div>
-              <label for="list">Expression pad</label>
-              <p>One equation per line. Long equations wrap automatically.</p>
+            <div class="graph-editor-title">
+              <span class="graph-section-index" aria-hidden="true">01</span>
+              <div>
+                <label for="list">Expression pad</label>
+                <p>One equation per line. Use ^ or superscript powers.</p>
+              </div>
             </div>
-            <output id="equation-count" aria-live="polite">3 equations</output>
+            <output id="equation-count" aria-live="polite">1 equation</output>
           </div>
           <div class="equation-editor">
             <pre id="line-numbers" aria-hidden="true"></pre>
@@ -59,18 +66,18 @@
               spellcheck="false"
               aria-label="Equations, one per line"
             >
-y = x² - 4
-y = sin(x)
-x² + y² = 25</textarea
+y = x² - 5x + 6</textarea
             >
           </div>
           <div class="equation-examples" aria-label="Quick equation examples">
-            <span>QUICK ADD</span>
+            <span>TRY A SHAPE</span>
             <button type="button" data-add-equation="y = x²">Parabola</button>
             <button type="button" data-add-equation="y = cos(x)">Wave</button>
             <button type="button" data-add-equation="x² + y² = 16">Circle</button>
           </div>
-          <button id="draw" class="graph-primary-action">Draw graph</button>
+          <button id="draw" class="graph-primary-action">
+            <span aria-hidden="true">✦</span> Plot equations
+          </button>
           <div class="graph-controls">
             <button
               id="line-tool"
@@ -81,22 +88,90 @@ x² + y² = 25</textarea
               Draw a line
             </button>
             <button id="clear-equations" class="secondary-button" type="button">
-              Manage equations
+              Manage
             </button>
-            <button id="in" class="secondary-button" type="button">Zoom in</button>
-            <button id="out" class="secondary-button" type="button">Zoom out</button>
-            <button id="reset" class="secondary-button" type="button">Reset view</button>
+            <button
+              id="in"
+              class="secondary-button"
+              type="button"
+              aria-label="Zoom in"
+            >
+              <span aria-hidden="true">＋</span> Zoom in
+            </button>
+            <button
+              id="out"
+              class="secondary-button"
+              type="button"
+              aria-label="Zoom out"
+            >
+              <span aria-hidden="true">−</span> Zoom out
+            </button>
+            <button
+              id="reset"
+              class="secondary-button graph-reset-button"
+              type="button"
+            >
+              Reset view
+            </button>
           </div>
-          <ul id="legend"></ul>
-          <p id="pos" class="hint">
-            Drag to move. Scroll or use the buttons to zoom.
+          <section class="graph-data-section" aria-labelledby="intercepts-title">
+            <div class="graph-data-heading">
+              <div>
+                <span class="graph-section-index" aria-hidden="true">02</span>
+                <h2 id="intercepts-title">Axis intercepts</h2>
+              </div>
+              <output id="axis-intercept-count" aria-live="polite">0</output>
+            </div>
+            <p class="graph-data-caption">Where each curve meets the x- or y-axis.</p>
+            <p id="axis-intercepts-empty" class="graph-empty-state">
+            No intercepts are visible yet. Try plotting or zooming out.
+            </p>
+            <ul id="axis-intercepts" aria-label="Detected axis intercepts"></ul>
+            <p id="axis-overlap-note" class="axis-overlap-note" hidden></p>
+          </section>
+          <section class="graph-legend-section" aria-labelledby="legend-title">
+            <div class="graph-data-heading">
+              <div>
+                <span class="graph-section-index" aria-hidden="true">03</span>
+                <h2 id="legend-title">Your curves</h2>
+              </div>
+            </div>
+            <ul id="legend"></ul>
+          </section>
+          <p id="pos" class="hint graph-hint">
+            Drag the canvas to pan. Scroll or use the buttons to zoom.
           </p>
         </aside>
-        <div class="plot-wrap">
-          <canvas id="board"></canvas>
-          <output id="cursor-coordinates" class="coordinate-readout">
-            Move over the graph to see x and y
-          </output>
+        <div class="plot-wrap" aria-label="Interactive graph">
+          <div class="plot-toolbar">
+            <div class="plot-title">
+              <span class="plot-live-indicator" aria-hidden="true"></span>
+              <div>
+                <span class="plot-kicker">LIVE CANVAS</span>
+                <h2>Cartesian plane</h2>
+              </div>
+            </div>
+            <output id="plot-status" class="plot-status">
+              Ready to plot
+            </output>
+          </div>
+          <div class="plot-canvas-shell">
+            <canvas
+              id="board"
+              aria-label="Interactive coordinate plane. Drag to pan, scroll to zoom, and hover over highlighted points for coordinates."
+            ></canvas>
+            <output id="cursor-coordinates" class="coordinate-readout">
+              Hover to inspect coordinates
+            </output>
+          </div>
+          <div class="plot-footer">
+            <div class="plot-key" aria-label="Graph point key">
+              <span><i class="key-dot key-crossing" aria-hidden="true"></i>Curve crossing</span>
+              <span><i class="key-dot key-x-intercept" aria-hidden="true"></i>X-intercept</span>
+              <span><i class="key-dot key-y-intercept" aria-hidden="true"></i>Y-intercept</span>
+            </div>
+            <span class="plot-shortcut">Drag to pan <b>·</b> Scroll to zoom</span>
+          </div>
         </div>
       </div>
     </main>

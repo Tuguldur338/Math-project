@@ -4,11 +4,14 @@ const equationInput = $("list");
 const lineNumbers = $("line-numbers");
 const coordinateReadout = $("cursor-coordinates");
 const lineMeasureContext = document.createElement("canvas").getContext("2d");
-const colors = ["#d6336c", "#1c7ed6", "#e8590c", "#7048e8", "#2b8a3e"];
-let view = { x: 0, y: 0, scale: 40 };
+const colors = ["#ff668f", "#68c9ff", "#ffbe6b", "#b39aff", "#69e0b6"];
+let view = { x: 0, y: 0, scale: 32 };
 let items = [];
 let intersections = [];
+let axisOverlaps = [];
 let hoveredIntersection = null;
+let pinnedIntersection = null;
+let axisListSignature = null;
 let drawLineMode = false;
 let lineStart = null;
 let linePreview = null;
@@ -123,13 +126,19 @@ function load() {
         if (match && !/\by\b/.test(match[1])) source = match[1];
         else if (!/=|\by\b/.test(text)) source = text;
         const f = compileEquation(source ?? text);
-        items.push({ f, color, explicit: source !== null });
+        items.push({
+          f,
+          color,
+          explicit: source !== null,
+          expression: text.trim(),
+        });
       } catch (error) {
         li.textContent += " (check this line: " + error.message + ")";
       }
       $("legend").append(li);
     });
   hoveredIntersection = null;
+    pinnedIntersection = null;
   updateLineNumbers();
   draw();
 }
@@ -140,14 +149,13 @@ function line(x1, y1, x2, y2) {
 }
 
 function drawGrid() {
-  const ink = getComputedStyle(document.body).color;
   const raw = 80 / view.scale;
   const power = 10 ** Math.floor(Math.log10(raw));
   const step = [1, 2, 5, 10].find((factor) => factor * power >= raw) * power;
-  ctx.fillStyle = ctx.strokeStyle = ink;
-  ctx.font = "12px sans-serif";
+  ctx.strokeStyle = "rgba(151, 177, 207, 0.13)";
+  ctx.fillStyle = "rgba(190, 210, 232, 0.78)";
+  ctx.font = "11px 'IBM Plex Mono', Consolas, monospace";
   ctx.lineWidth = 1;
-  ctx.globalAlpha = 0.18;
   ctx.beginPath();
   const xs = [];
   const ys = [];
@@ -160,7 +168,9 @@ function drawGrid() {
     line(0, sy(n * step), W, sy(n * step));
   }
   ctx.stroke();
-  ctx.globalAlpha = 1;
+
+  ctx.strokeStyle = "rgba(190, 214, 240, 0.62)";
+  ctx.lineWidth = 1.4;
   ctx.beginPath();
   line(sx(0), 0, sx(0), H);
   line(0, sy(0), W, sy(0));
@@ -169,7 +179,7 @@ function drawGrid() {
     ctx.fillText(
       formatCoordinate(value),
       sx(value) + 3,
-      Math.min(H - 4, Math.max(12, sy(0) + 14)),
+      Math.min(H - 5, Math.max(13, sy(0) + 15)),
     ),
   );
   ys.filter((value) => value).forEach((value) =>
@@ -237,14 +247,43 @@ function addIntersection(x, y, first, second) {
   const px = sx(x);
   const py = sy(y);
   if (px < -10 || px > W + 10 || py < -10 || py > H + 10) return;
-  if (
-    intersections.some(
-      (point) => Math.hypot(sx(point.x) - px, sy(point.y) - py) < 8,
-    )
-  ) {
+  const point = findNearbyPoint(x, y);
+  if (point) {
+    point.curvePairs.push([first, second]);
     return;
   }
-  intersections.push({ x, y, first, second });
+  intersections.push({ x, y, curvePairs: [[first, second]], axisIntercepts: [] });
+}
+
+function findNearbyPoint(x, y) {
+  const px = sx(x);
+  const py = sy(y);
+  return intersections.find(
+    (point) => Math.hypot(sx(point.x) - px, sy(point.y) - py) < 5,
+  );
+}
+
+function addAxisIntercept(x, y, axis, itemIndex) {
+  if (!isFinite(x) || !isFinite(y)) return;
+  const px = sx(x);
+  const py = sy(y);
+  if (px < -10 || px > W + 10 || py < -10 || py > H + 10) return;
+
+  const point = findNearbyPoint(x, y);
+  const target = point ?? {
+    x,
+    y,
+    curvePairs: [],
+    axisIntercepts: [],
+  };
+  if (!point) intersections.push(target);
+  if (
+    !target.axisIntercepts.some(
+      (intercept) => intercept.axis === axis && intercept.itemIndex === itemIndex,
+    )
+  ) {
+    target.axisIntercepts.push({ axis, itemIndex });
+  }
 }
 
 function bisectRoot(left, right, f) {
@@ -261,7 +300,7 @@ function bisectRoot(left, right, f) {
     const middle = (left + right) / 2;
     const middleValue = f(middle);
     if (!isFinite(middleValue)) return null;
-    if (Math.abs(middleValue) < 1e-9) return middle;
+    if (Math.abs(middleValue) < 1e-14) return middle;
     if (leftValue * middleValue <= 0) {
       right = middle;
     } else {
@@ -270,6 +309,256 @@ function bisectRoot(left, right, f) {
     }
   }
   return (left + right) / 2;
+}
+
+function minimizeAbsolute(left, right, f) {
+  const ratio = (Math.sqrt(5) - 1) / 2;
+  let first = right - ratio * (right - left);
+  let second = left + ratio * (right - left);
+  let firstValue = Math.abs(f(first));
+  let secondValue = Math.abs(f(second));
+
+  for (let i = 0; i < 48; i++) {
+    if (firstValue <= secondValue) {
+      right = second;
+      second = first;
+      secondValue = firstValue;
+      first = right - ratio * (right - left);
+      firstValue = Math.abs(f(first));
+    } else {
+      left = first;
+      first = second;
+      firstValue = secondValue;
+      second = left + ratio * (right - left);
+      secondValue = Math.abs(f(second));
+    }
+  }
+  return (left + right) / 2;
+}
+
+function findRootsOnInterval(start, end, f) {
+  if (!isFinite(start) || !isFinite(end) || end <= start) {
+    return { roots: [], overlaps: false };
+  }
+
+  const steps = Math.max(
+    16,
+    Math.min(6000, Math.ceil(((end - start) * view.scale) / 3)),
+  );
+  const samples = Array.from({ length: steps + 1 }, (_, index) => {
+    const x = start + ((end - start) * index) / steps;
+    return { x, value: f(x) };
+  });
+  const finiteValues = samples
+    .map(({ value }) => value)
+    .filter((value) => isFinite(value));
+  if (
+    finiteValues.length === samples.length &&
+    finiteValues.every((value) => Math.abs(value) <= 1e-14)
+  ) {
+    return { roots: [], overlaps: true };
+  }
+
+  const roots = [];
+  const addRoot = (x) => {
+    if (
+      isFinite(x) &&
+      !roots.some((root) => Math.abs(root - x) * view.scale < 4)
+    ) {
+      roots.push(x);
+    }
+  };
+
+  for (let i = 0; i < samples.length; i++) {
+    const current = samples[i];
+    if (current.value === 0) addRoot(current.x);
+
+    if (i > 0) {
+      const previous = samples[i - 1];
+      if (
+        isFinite(previous.value) &&
+        isFinite(current.value) &&
+        previous.value * current.value < 0
+      ) {
+        const root = bisectRoot(previous.x, current.x, f);
+        if (root !== null) {
+          const value = f(root);
+          const tolerance = Math.max(
+            Math.min(Math.abs(previous.value), Math.abs(current.value)) * 1e-8,
+            Number.EPSILON *
+              Math.max(
+                1,
+                Math.abs(previous.value),
+                Math.abs(current.value),
+              ) *
+              64,
+          );
+          if (isFinite(value) && Math.abs(value) <= tolerance) addRoot(root);
+        }
+      }
+    }
+
+    if (i === 0 || i === samples.length - 1) continue;
+    const previous = samples[i - 1];
+    const next = samples[i + 1];
+    if (
+      !isFinite(previous.value) ||
+      !isFinite(current.value) ||
+      !isFinite(next.value) ||
+      Math.abs(current.value) > Math.abs(previous.value) ||
+      Math.abs(current.value) > Math.abs(next.value)
+    ) {
+      continue;
+    }
+
+    const root = minimizeAbsolute(previous.x, next.x, f);
+    const value = f(root);
+    const reference = Math.max(
+      Math.abs(previous.value),
+      Math.abs(next.value),
+      Number.MIN_VALUE,
+    );
+    const tolerance = Math.max(
+      reference * 1e-12,
+      Number.EPSILON * Math.max(1, reference) * 8,
+    );
+    if (isFinite(value) && Math.abs(value) <= tolerance) addRoot(root);
+  }
+
+  return { roots, overlaps: false };
+}
+
+function calculateAxisIntercepts() {
+  axisOverlaps = [];
+  items.forEach((item, itemIndex) => {
+    const horizontal = findRootsOnInterval(wx(0), wx(W), (x) =>
+      item.f(x, 0),
+    );
+    if (horizontal.overlaps) {
+      axisOverlaps.push({ axis: "x", itemIndex });
+    } else {
+      horizontal.roots.forEach((x) =>
+        addAxisIntercept(x, 0, "x", itemIndex),
+      );
+    }
+
+    if (item.explicit) {
+      const y = item.f(0);
+      if (isFinite(y)) addAxisIntercept(0, y, "y", itemIndex);
+      return;
+    }
+
+    const vertical = findRootsOnInterval(wy(H), wy(0), (y) =>
+      item.f(0, y),
+    );
+    if (vertical.overlaps) {
+      axisOverlaps.push({ axis: "y", itemIndex });
+    } else {
+      vertical.roots.forEach((y) =>
+        addAxisIntercept(0, y, "y", itemIndex),
+      );
+    }
+  });
+}
+
+function renderAxisIntercepts() {
+  const list = $("axis-intercepts");
+  const empty = $("axis-intercepts-empty");
+  const overlapNote = $("axis-overlap-note");
+  const points = intersections
+    .map((point, index) => ({ point, index }))
+    .filter(({ point }) => point.axisIntercepts.length);
+  const overlapAxes = [
+    ...new Set(axisOverlaps.map(({ axis }) => `${axis.toUpperCase()}-axis`)),
+  ];
+  const signature = JSON.stringify({
+    points: points.map(({ point }) => ({
+      coordinates: [formatCoordinate(point.x), formatCoordinate(point.y)],
+      axes: [...new Set(point.axisIntercepts.map(({ axis }) => axis))],
+      equations: [
+        ...new Set(
+          point.axisIntercepts.map(
+            ({ itemIndex }) => items[itemIndex].expression,
+          ),
+        ),
+      ],
+    })),
+    overlaps: axisOverlaps.map(
+      ({ axis, itemIndex }) => [axis, items[itemIndex].expression],
+    ),
+  });
+
+  $("axis-intercept-count").textContent = String(points.length);
+  empty.hidden = points.length > 0 || axisOverlaps.length > 0;
+  overlapNote.hidden = axisOverlaps.length === 0;
+  overlapNote.textContent = overlapAxes.length
+    ? `A curve lies along the ${overlapAxes.join(" and ")} in this view.`
+    : "";
+  $("plot-status").textContent =
+    `${items.length} equation${items.length === 1 ? "" : "s"} · ${intersections.length} marked point${intersections.length === 1 ? "" : "s"}`;
+
+  if (signature === axisListSignature) return;
+  axisListSignature = signature;
+  list.textContent = "";
+  points.forEach(({ point, index }) => {
+    const button = document.createElement("button");
+    const axisTags = [...new Set(point.axisIntercepts.map(({ axis }) => axis))];
+    const source = point.axisIntercepts[0];
+    const expression = items[source.itemIndex];
+    button.type = "button";
+    button.className = "intercept-result";
+    button.style.setProperty("--intercept-color", expression.color);
+    button.dataset.pointIndex = String(index);
+
+    const badge = document.createElement("span");
+    badge.className = "intercept-axis";
+    badge.textContent = axisTags.map((axis) => axis.toUpperCase()).join("/");
+
+    const details = document.createElement("span");
+    details.className = "intercept-details";
+    const coordinate = document.createElement("strong");
+    coordinate.textContent = `(${formatCoordinate(point.x)}, ${formatCoordinate(point.y)})`;
+    const equation = document.createElement("small");
+    equation.textContent = expression.expression;
+    details.append(coordinate, equation);
+
+    const arrow = document.createElement("span");
+    arrow.className = "intercept-arrow";
+    arrow.setAttribute("aria-hidden", "true");
+    arrow.textContent = "↗";
+    button.append(badge, details, arrow);
+
+    button.addEventListener("mouseenter", () => {
+      hoveredIntersection = index;
+      render();
+    });
+    button.addEventListener("mouseleave", () => {
+      if (hoveredIntersection === index && pinnedIntersection !== index) {
+        hoveredIntersection = null;
+        render();
+      }
+    });
+    button.addEventListener("focus", () => {
+      hoveredIntersection = index;
+      render();
+    });
+    button.addEventListener("blur", () => {
+      if (hoveredIntersection === index && pinnedIntersection !== index) {
+        hoveredIntersection = null;
+        render();
+      }
+    });
+    button.addEventListener("click", () => {
+      pinnedIntersection = index;
+      hoveredIntersection = index;
+      coordinateReadout.textContent = `${axisTags
+        .map((axis) => `${axis.toUpperCase()}-intercept`)
+        .join(" / ")} · (${formatCoordinate(point.x)}, ${formatCoordinate(point.y)})`;
+      canvas.scrollIntoView({ behavior: "smooth", block: "center" });
+      render();
+    });
+    list.append(button);
+  });
 }
 
 function solveTwoResiduals(firstResidual, secondResidual, seedX, seedY) {
@@ -315,22 +604,21 @@ function calculateIntersections() {
 
       if (a.explicit && b.explicit) {
         const difference = (x) => a.f(x) - b.f(x);
-        let previousX = wx(0);
-        let previousValue = difference(previousX);
-        for (let px = 2; px <= W; px += 2) {
-          const x = wx(px);
-          const value = difference(x);
+        const roots = findRootsOnInterval(wx(0), wx(W), difference);
+        if (roots.overlaps) continue;
+        roots.roots.forEach((root) => {
+          const firstY = a.f(root);
+          const secondY = b.f(root);
+          const tolerance =
+            1e-5 * Math.max(1, Math.abs(firstY), Math.abs(secondY));
           if (
-            isFinite(previousValue) &&
-            isFinite(value) &&
-            previousValue * value <= 0
+            isFinite(firstY) &&
+            isFinite(secondY) &&
+            Math.abs(firstY - secondY) <= tolerance
           ) {
-            const root = bisectRoot(previousX, x, difference);
-            if (root !== null) addIntersection(root, a.f(root), i, j);
+            addIntersection(root, (firstY + secondY) / 2, i, j);
           }
-          previousX = x;
-          previousValue = value;
-        }
+        });
       } else if (a.explicit || b.explicit) {
         const explicit = a.explicit ? a : b;
         const implicit = a.explicit ? b : a;
@@ -338,22 +626,15 @@ function calculateIntersections() {
           const y = explicit.f(x);
           return isFinite(y) ? implicit.f(x, y) : NaN;
         };
-        let previousX = wx(0);
-        let previousValue = difference(previousX);
-        for (let px = 2; px <= W; px += 2) {
-          const x = wx(px);
-          const value = difference(x);
-          if (
-            isFinite(previousValue) &&
-            isFinite(value) &&
-            previousValue * value <= 0
-          ) {
-            const root = bisectRoot(previousX, x, difference);
-            if (root !== null) addIntersection(root, explicit.f(root), i, j);
+        const roots = findRootsOnInterval(wx(0), wx(W), difference);
+        if (roots.overlaps) continue;
+        roots.roots.forEach((root) => {
+          const y = explicit.f(root);
+          const residual = implicit.f(root, y);
+          if (isFinite(y) && isFinite(residual) && Math.abs(residual) < 1e-5) {
+            addIntersection(root, y, i, j);
           }
-          previousX = x;
-          previousValue = value;
-        }
+        });
       } else {
         for (let px = 0; px <= W; px += 24) {
           for (let py = 0; py <= H; py += 24) {
@@ -369,10 +650,12 @@ function calculateIntersections() {
       }
     }
   }
+  calculateAxisIntercepts();
+  renderAxisIntercepts();
 }
 
 function formatCoordinate(value) {
-  if (Math.abs(value) < 1e-10) return "0";
+  if (Math.abs(value) < 1e-10 || Object.is(value, -0)) return "0";
   return Number(value.toPrecision(3)).toString();
 }
 
@@ -382,16 +665,31 @@ function drawIntersections() {
     const px = sx(point.x);
     const py = sy(point.y);
     const hovered = hoveredIntersection === index;
+    const axes = [...new Set(point.axisIntercepts.map(({ axis }) => axis))];
+    const markerColor = hovered
+      ? "#fff2ad"
+      : axes.includes("x")
+        ? "#ffc875"
+        : axes.includes("y")
+          ? "#8acbff"
+          : "#7ce8cd";
 
+    ctx.save();
+    ctx.shadowColor = markerColor;
+    ctx.shadowBlur = hovered ? 20 : 12;
     ctx.beginPath();
-    ctx.arc(px, py, hovered ? 7 : 5, 0, Math.PI * 2);
-    ctx.fillStyle = "#07111f";
+    ctx.arc(px, py, hovered ? 7 : 5.5, 0, Math.PI * 2);
+    ctx.fillStyle = "#0a1728";
     ctx.fill();
     ctx.lineWidth = hovered ? 3 : 2.5;
-    ctx.strokeStyle = hovered ? "#fff7ae" : "#74e6c1";
+    ctx.strokeStyle = markerColor;
     ctx.stroke();
+    ctx.restore();
 
-    const label = `(${formatCoordinate(point.x)}, ${formatCoordinate(point.y)})`;
+    const pointType = axes.length
+      ? axes.map((axis) => axis.toUpperCase()).join("/")
+      : "∩";
+    const label = `${pointType}  (${formatCoordinate(point.x)}, ${formatCoordinate(point.y)})`;
     ctx.font = hovered
       ? "700 13px 'DM Sans', sans-serif"
       : "600 11px 'DM Sans', sans-serif";
@@ -410,7 +708,8 @@ function drawIntersections() {
     const overlaps = (candidate) =>
       placedLabels.filter(
         (placed) =>
-          Math.abs(candidate.x - placed.x) < boxWidth + 4 &&
+          Math.abs(candidate.x - placed.x) <
+            Math.max(boxWidth, placed.width) + 4 &&
           Math.abs(candidate.y - placed.y) < boxHeight + 4,
       ).length;
     const position = candidates.reduce((best, candidate) =>
@@ -420,16 +719,14 @@ function drawIntersections() {
     const boxY = position.y;
     placedLabels.push({ x: boxX, y: boxY, width: boxWidth });
 
-    ctx.fillStyle = hovered
-      ? "rgba(116, 230, 193, 0.96)"
-      : "rgba(7, 17, 31, 0.88)";
-    ctx.strokeStyle = hovered ? "#dffff3" : "rgba(116, 230, 193, 0.7)";
+    ctx.fillStyle = hovered ? "rgba(255, 242, 173, 0.96)" : "rgba(7, 17, 31, 0.94)";
+    ctx.strokeStyle = hovered ? "#fff9dc" : markerColor;
     ctx.lineWidth = 1;
     ctx.beginPath();
-    ctx.roundRect(boxX, boxY - 11, boxWidth, 22, 6);
+    ctx.roundRect(boxX, boxY - 12, boxWidth, 24, 8);
     ctx.fill();
     ctx.stroke();
-    ctx.fillStyle = hovered ? "#07111f" : "#edf6ff";
+    ctx.fillStyle = hovered ? "#12233a" : "#edf6ff";
     ctx.fillText(label, boxX + 8, boxY);
   });
 }
@@ -440,7 +737,7 @@ function drawLinePreview() {
   ctx.beginPath();
   ctx.setLineDash([8, 6]);
   ctx.lineWidth = 2.5;
-  ctx.strokeStyle = "#fff7ae";
+  ctx.strokeStyle = "#ffc875";
   line(sx(lineStart.x), sy(lineStart.y), linePreview.x, linePreview.y);
   ctx.stroke();
   ctx.restore();
@@ -457,10 +754,18 @@ function render() {
   drawGrid();
   items.forEach(({ f, color, explicit }) => {
     ctx.strokeStyle = color;
-    ctx.lineWidth = 2.5;
     ctx.beginPath();
     if (explicit) drawExplicit(f);
     else drawImplicit(f);
+    ctx.save();
+    ctx.shadowColor = color;
+    ctx.shadowBlur = 12;
+    ctx.lineWidth = 5;
+    ctx.stroke();
+    ctx.restore();
+    ctx.lineWidth = 2.6;
+    ctx.lineJoin = "round";
+    ctx.lineCap = "round";
     ctx.stroke();
   });
   drawIntersections();
@@ -485,11 +790,15 @@ function zoom(factor, px = W / 2, py = H / 2) {
   view.x = x - (px - W / 2) / view.scale;
   view.y = y + (py - H / 2) / view.scale;
   hoveredIntersection = null;
+  pinnedIntersection = null;
   draw();
 }
 
 function formatEquationNumber(value) {
-  const rounded = Number(value.toPrecision(8));
+  const rounded =
+    Math.abs(value) < Math.min(0.01, 0.5 / view.scale)
+      ? 0
+      : Number(value.toPrecision(6));
   return Object.is(rounded, -0) ? "0" : String(rounded);
 }
 
@@ -500,19 +809,20 @@ function lineEquation(start, end, horizontalPixelDistance) {
 
   const slope = (end.y - start.y) / (end.x - start.x);
   const intercept = start.y - slope * start.x;
+  const formattedIntercept = Number(formatEquationNumber(intercept));
   const slopeText =
-    Math.abs(slope - 1) < 1e-10
+    Math.abs(slope - 1) < 0.01
       ? "x"
-      : Math.abs(slope + 1) < 1e-10
+      : Math.abs(slope + 1) < 0.01
         ? "-x"
-        : Math.abs(slope) < 1e-10
+        : Math.abs(slope) < 0.01
           ? ""
           : `${formatEquationNumber(slope)}x`;
 
   if (!slopeText) return `y = ${formatEquationNumber(intercept)}`;
-  if (Math.abs(intercept) < 1e-10) return `y = ${slopeText}`;
-  const sign = intercept > 0 ? "+" : "-";
-  return `y = ${slopeText} ${sign} ${formatEquationNumber(Math.abs(intercept))}`;
+  if (formattedIntercept === 0) return `y = ${slopeText}`;
+  const sign = formattedIntercept > 0 ? "+" : "-";
+  return `y = ${slopeText} ${sign} ${formatEquationNumber(Math.abs(formattedIntercept))}`;
 }
 
 function finishLine(event) {
@@ -541,6 +851,7 @@ canvas.onpointerdown = (event) => {
   if (event.button !== 0) return;
   if (drawLineMode) {
     hoveredIntersection = null;
+    pinnedIntersection = null;
     lineStart = {
       x: wx(event.offsetX),
       y: wy(event.offsetY),
@@ -582,6 +893,7 @@ canvas.onpointerleave = () => {
   }
 };
 canvas.onpointermove = (event) => {
+  pinnedIntersection = null;
   if (lineStart) {
     linePreview = { x: event.offsetX, y: event.offsetY };
     coordinateReadout.textContent = `x = ${formatCoordinate(wx(event.offsetX))}   y = ${formatCoordinate(wy(event.offsetY))}`;
@@ -618,7 +930,11 @@ canvas.onpointermove = (event) => {
     } else {
       canvas.style.cursor = "pointer";
       const point = intersections[nearest];
-      coordinateReadout.textContent = `Intersection · x = ${formatCoordinate(point.x)}, y = ${formatCoordinate(point.y)}`;
+      const axes = [...new Set(point.axisIntercepts.map(({ axis }) => axis))];
+      const pointType = axes.length
+        ? axes.map((axis) => `${axis.toUpperCase()}-intercept`).join(" / ")
+        : "Curve crossing";
+      coordinateReadout.textContent = `${pointType} · (${formatCoordinate(point.x)}, ${formatCoordinate(point.y)})`;
     }
     render();
   }
@@ -678,8 +994,9 @@ $("close-dialog").onclick = $("cancel-dialog").onclick = () => {
 $("in").onclick = () => zoom(1.4);
 $("out").onclick = () => zoom(1 / 1.4);
 $("reset").onclick = () => {
-  view = { x: 0, y: 0, scale: 40 };
+  view = { x: 0, y: 0, scale: 32 };
   hoveredIntersection = null;
+  pinnedIntersection = null;
   draw();
 };
 window.onresize = draw;
