@@ -3,6 +3,7 @@ const ctx = canvas.getContext("2d");
 const equationInput = $("list");
 const lineNumbers = $("line-numbers");
 const coordinateReadout = $("cursor-coordinates");
+const lineMeasureContext = document.createElement("canvas").getContext("2d");
 const colors = ["#d6336c", "#1c7ed6", "#e8590c", "#7048e8", "#2b8a3e"];
 let view = { x: 0, y: 0, scale: 40 };
 let items = [];
@@ -20,11 +21,36 @@ const wx = (px) => view.x + (px - W / 2) / view.scale;
 const wy = (py) => view.y - (py - H / 2) / view.scale;
 
 function updateLineNumbers() {
-  const count = equationInput.value.split("\n").length;
-  lineNumbers.textContent = Array.from({ length: count }, (_, i) => i + 1).join(
-    "\n",
-  );
+  const style = window.getComputedStyle(equationInput);
+  const contentWidth =
+    equationInput.clientWidth -
+    parseFloat(style.paddingLeft) -
+    parseFloat(style.paddingRight);
+  lineMeasureContext.font = style.font;
+  const visualLines = [];
+  equationInput.value.split("\n").forEach((line, index) => {
+    let currentLine = "";
+    for (const character of line) {
+      if (
+        currentLine &&
+        lineMeasureContext.measureText(currentLine + character).width >
+          contentWidth
+      ) {
+        visualLines.push(index + 1);
+        currentLine = character;
+      } else {
+        currentLine += character;
+      }
+    }
+    visualLines.push(index + 1);
+  });
+  lineNumbers.textContent = visualLines.join("\n");
   lineNumbers.scrollTop = equationInput.scrollTop;
+  const equationCount = equationInput.value
+    .split("\n")
+    .filter((line) => line.trim()).length;
+  $("equation-count").textContent =
+    `${equationCount} equation${equationCount === 1 ? "" : "s"}`;
 }
 
 const equationDialog = $("equation-dialog");
@@ -609,6 +635,20 @@ equationInput.addEventListener("input", updateLineNumbers);
 equationInput.addEventListener("scroll", () => {
   lineNumbers.scrollTop = equationInput.scrollTop;
 });
+document.querySelectorAll("[data-add-equation]").forEach((button) => {
+  button.addEventListener("click", () => {
+    const current = equationInput.value.trimEnd();
+    equationInput.value = current
+      ? `${current}\n${button.dataset.addEquation}`
+      : button.dataset.addEquation;
+    load();
+    equationInput.focus();
+    equationInput.setSelectionRange(
+      equationInput.value.length,
+      equationInput.value.length,
+    );
+  });
+});
 $("draw").onclick = load;
 $("line-tool").onclick = (event) => {
   drawLineMode = !drawLineMode;
@@ -643,6 +683,7 @@ $("reset").onclick = () => {
   draw();
 };
 window.onresize = draw;
+window.addEventListener("resize", updateLineNumbers);
 
 const shared = new URLSearchParams(location.search).get("eq");
 if (shared) equationInput.value = shared;

@@ -7,6 +7,18 @@
     {
       "source": "/ComputerScience/:chapter",
       "destination": "/ComputerScience/index.html"
+    },
+    {
+      "source": "/Mathematics/:chapter",
+      "destination": "/Mathematics/index.html"
+    },
+    {
+      "source": "/Calculus/:chapter",
+      "destination": "/Calculus/index.html"
+    },
+    {
+      "source": "/Statistics/:chapter",
+      "destination": "/Statistics/index.html"
     }
   ]
 }

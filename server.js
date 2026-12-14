@@ -23,6 +23,8 @@ const TYPES = {
   ".html": "text/html",
   ".css": "text/css",
   ".js": "text/javascript",
+  ".ico": "image/x-icon",
+  ".svg": "image/svg+xml",
 };
 
 function send(res, status, body, type = "application/json") {
@@ -98,7 +100,7 @@ http
     if (!relativePath) relativePath = "index.html";
     relativePath = relativePath.replace(/[\\/]+$/, "");
     if (
-      /^(?:Physics|ComputerScience)[\\/][^\\/]+$/.test(relativePath) &&
+      /^(?:Physics|ComputerScience|Mathematics|Calculus|Statistics)[\\/][^\\/]+$/.test(relativePath) &&
       !path.extname(relativePath)
     ) {
       relativePath = path.join(relativePath.split(/[\\/]/)[0], "index.html");

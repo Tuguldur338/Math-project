@@ -5,6 +5,7 @@
     <meta name="viewport" content="width=device-width, initial-scale=1" />
     <meta name="theme-color" content="#07111f" />
     <title>Graph | Math Lab</title>
+    <link rel="icon" type="image/x-icon" href="/favicon.ico" />
     <link rel="preconnect" href="https://fonts.googleapis.com" />
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
     <link
@@ -16,15 +17,18 @@
   <body>
     <nav aria-label="Main navigation">
       <a class="brand" href="index.html" aria-label="Math Lab home">
-        <span class="brand-mark">M</span><span>Math Lab</span>
+        <img class="brand-mark-image" src="/favicon.svg" alt="" /><span>Math Lab</span>
       </a>
       <div class="nav-links">
         <a href="index.html">Home</a>
         <a href="solve.html">Solve</a>
         <a href="graph.html" aria-current="page">Graph</a>
-        <a href="calculus.html">Calculus</a>
-        <a href="statistics.html">Statistics</a>
+        <a href="Mathematics/">Mathematics</a>
+        <a href="Calculus/">Calculus</a>
+        <a href="Statistics/">Statistics</a>
         <a href="Physics/">Physics</a>
+        <a href="ComputerScience/">Computer Science</a>
+        <a href="ai.html">AI Tutor</a>
       </div>
     </nav>
     <main>
@@ -35,17 +39,23 @@
           Plot equations, explore their intersections, and inspect exact
           coordinates.
         </p>
+        <a class="tool-path-link" href="Mathematics/">Explore the Mathematics path ↗</a>
       </header>
       <div class="graph">
         <aside>
-          <label for="list"
-            >Equations <span class="hint">(one per line)</span></label
-          >
+          <div class="graph-editor-heading">
+            <div>
+              <label for="list">Expression pad</label>
+              <p>One equation per line. Long equations wrap automatically.</p>
+            </div>
+            <output id="equation-count" aria-live="polite">3 equations</output>
+          </div>
           <div class="equation-editor">
             <pre id="line-numbers" aria-hidden="true"></pre>
             <textarea
               id="list"
               rows="6"
+              wrap="soft"
               spellcheck="false"
               aria-label="Equations, one per line"
             >
@@ -54,20 +64,29 @@ y = sin(x)
 x² + y² = 25</textarea
             >
           </div>
-          <button id="draw">Draw graph</button>
-          <button
-            id="line-tool"
-            class="secondary-button"
-            type="button"
-            aria-pressed="false"
-          >
-            Draw a line
-          </button>
-          <button id="clear-equations" class="secondary-button">
-            Clear equations
-          </button>
-          <button id="in">Zoom in</button> <button id="out">Zoom out</button>
-          <button id="reset">Reset view</button>
+          <div class="equation-examples" aria-label="Quick equation examples">
+            <span>QUICK ADD</span>
+            <button type="button" data-add-equation="y = x²">Parabola</button>
+            <button type="button" data-add-equation="y = cos(x)">Wave</button>
+            <button type="button" data-add-equation="x² + y² = 16">Circle</button>
+          </div>
+          <button id="draw" class="graph-primary-action">Draw graph</button>
+          <div class="graph-controls">
+            <button
+              id="line-tool"
+              class="secondary-button"
+              type="button"
+              aria-pressed="false"
+            >
+              Draw a line
+            </button>
+            <button id="clear-equations" class="secondary-button" type="button">
+              Manage equations
+            </button>
+            <button id="in" class="secondary-button" type="button">Zoom in</button>
+            <button id="out" class="secondary-button" type="button">Zoom out</button>
+            <button id="reset" class="secondary-button" type="button">Reset view</button>
+          </div>
           <ul id="legend"></ul>
           <p id="pos" class="hint">
             Drag to move. Scroll or use the buttons to zoom.

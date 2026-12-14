@@ -1,0 +1,152 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <meta name="theme-color" content="#07111f" />
+    <meta
+      name="description"
+      content="Explore a visual Mathematics learning path with searchable chapters, examples and core formulas."
+    />
+    <title>Mathematics Path | Math Lab</title>
+    <link rel="icon" type="image/x-icon" href="/favicon.ico" />
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link
+      href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700&family=IBM+Plex+Mono:wght@400;500;600&family=Space+Grotesk:wght@400;500;600;700&display=swap"
+      rel="stylesheet"
+    />
+    <link rel="stylesheet" href="../style.css" />
+    <link rel="stylesheet" href="../course-path.css" />
+  </head>
+  <body>
+    <nav aria-label="Main navigation">
+      <a class="brand" href="../index.html" aria-label="Math Lab home">
+        <img class="brand-mark-image" src="/favicon.svg" alt="" /><span>Math Lab</span>
+      </a>
+      <div class="nav-links">
+        <a href="../index.html">Home</a>
+        <a href="../solve.html">Solve</a>
+        <a href="../graph.html">Graph</a>
+        <a href="./" aria-current="page">Mathematics</a>
+        <a href="../Calculus/">Calculus</a>
+        <a href="../Statistics/">Statistics</a>
+        <a href="../Physics/">Physics</a>
+        <a href="../ComputerScience/">Computer Science</a>
+        <a href="../ai.html">AI Tutor</a>
+      </div>
+    </nav>
+    <main class="course-main course-theme-mathematics">
+      <header class="course-hero">
+        <div class="course-hero-copy">
+          <div class="course-eyebrow">
+            <span class="course-eyebrow-mark" aria-hidden="true">∑</span>
+            <span>MATH LAB <span class="course-eyebrow-divider">/</span> MATHEMATICS</span>
+            <span class="course-live-tag">LEARNING PATH</span>
+          </div>
+          <h1>Build confidence, one idea at a time.</h1>
+          <p>
+            Connect number, algebra, geometry, functions and probability in a
+            searchable guide—from core foundations to advanced high-school
+            topics.
+          </p>
+          <div class="course-pills" aria-label="Course coverage">
+            <span>Number &amp; algebra</span>
+            <span>Geometry &amp; functions</span>
+            <span>Core to extension</span>
+          </div>
+          <div class="course-scope-note">
+            <strong>Know the scope</strong>
+            <span>
+              This broad school-level reference groups common topics and
+              examples; syllabuses vary, so check your course specification for
+              required depth and notation.
+            </span>
+          </div>
+          <div class="course-tool-links" aria-label="Related Math Lab tools">
+            <a href="../solve.html">Open equation solver ↗</a>
+            <a href="../graph.html">Explore graphs ↗</a>
+          </div>
+        </div>
+        <div class="course-hero-art" aria-hidden="true">
+          <div class="course-art-orbit course-art-orbit-one"></div>
+          <div class="course-art-orbit course-art-orbit-two"></div>
+          <div class="course-art-axis course-art-axis-x"></div>
+          <div class="course-art-axis course-art-axis-y"></div>
+          <span class="course-art-node course-art-node-one">x² + y²</span>
+          <span class="course-art-node course-art-node-two">π</span>
+          <span class="course-art-node course-art-node-three">√x</span>
+          <div class="course-art-core">
+            <span>FIND THE PATTERN</span>
+            <strong>∑</strong>
+            <small>number · shape · logic</small>
+          </div>
+          <div class="course-art-caption">
+            <span class="course-art-pulse"></span>
+            FROM FOUNDATIONS TO DEEPER REASONING
+          </div>
+        </div>
+        <div class="course-hero-stats" aria-label="Course overview">
+          <div>
+            <strong id="course-stat-chapters">21</strong>
+            <span>chapters to explore</span>
+          </div>
+          <div>
+            <strong id="course-stat-entries">100+</strong>
+            <span>key ideas &amp; examples</span>
+          </div>
+          <div>
+            <strong>01 <i>—</i> ∞</strong>
+            <span>from foundations upward</span>
+          </div>
+        </div>
+      </header>
+      <section class="course-browser" aria-label="Mathematics chapter browser">
+        <aside class="course-sidebar">
+          <div class="course-sidebar-heading">
+            <span class="course-sidebar-kicker">YOUR COURSE MAP</span>
+            <span class="course-sidebar-symbol" aria-hidden="true">∑</span>
+          </div>
+          <label for="course-search">Find a topic or example</label>
+          <input
+            id="course-search"
+            type="search"
+            placeholder="Try “quadratic” or “sine rule”"
+            autocomplete="off"
+          />
+          <label for="course-category">Explore a subject area</label>
+          <select id="course-category">
+            <option value="all">All areas</option>
+          </select>
+          <p id="course-count" class="course-count" aria-live="polite"></p>
+          <nav id="course-chapters" class="course-chapters" aria-label="Mathematics chapters"></nav>
+        </aside>
+        <section class="course-detail" aria-labelledby="course-title">
+          <div id="course-empty" class="course-empty" hidden>
+            <span class="course-empty-icon" aria-hidden="true">⌕</span>
+            <h2>No matching chapter or idea</h2>
+            <p>Try a different search term or choose another course area.</p>
+          </div>
+          <div id="course-chapter-view">
+            <div class="course-chapter-topline">
+              <span id="course-category-label" class="course-category-badge"></span>
+              <span id="course-number" class="course-chapter-number"></span>
+            </div>
+            <h2 id="course-title"></h2>
+            <p id="course-summary" class="course-chapter-summary"></p>
+            <div class="course-chapter-nav">
+              <button id="course-previous" class="secondary-button" type="button">← Previous</button>
+              <span id="course-position"></span>
+              <button id="course-next" class="secondary-button" type="button">Next →</button>
+            </div>
+            <h3 id="course-items-heading" class="course-items-heading">Concepts &amp; examples</h3>
+            <div id="course-items" class="course-items"></div>
+          </div>
+        </section>
+      </section>
+    </main>
+    <script src="../course-path.js"></script>
+    <script src="assets/mathematics.js"></script>
+    <script src="../ai-widget.js"></script>
+  </body>
+</html>

@@ -1,0 +1,152 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <meta name="theme-color" content="#07111f" />
+    <meta
+      name="description"
+      content="Explore a searchable Statistics and Probability learning path with core definitions, formulas and examples."
+    />
+    <title>Statistics &amp; Probability Path | Math Lab</title>
+    <link rel="icon" type="image/x-icon" href="/favicon.ico" />
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link
+      href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700&family=IBM+Plex+Mono:wght@400;500;600&family=Space+Grotesk:wght@400;500;600;700&display=swap"
+      rel="stylesheet"
+    />
+    <link rel="stylesheet" href="../style.css" />
+    <link rel="stylesheet" href="../course-path.css" />
+  </head>
+  <body>
+    <nav aria-label="Main navigation">
+      <a class="brand" href="../index.html" aria-label="Math Lab home">
+        <img class="brand-mark-image" src="/favicon.svg" alt="" /><span>Math Lab</span>
+      </a>
+      <div class="nav-links">
+        <a href="../index.html">Home</a>
+        <a href="../solve.html">Solve</a>
+        <a href="../graph.html">Graph</a>
+        <a href="../Mathematics/">Mathematics</a>
+        <a href="../Calculus/">Calculus</a>
+        <a href="./" aria-current="page">Statistics</a>
+        <a href="../Physics/">Physics</a>
+        <a href="../ComputerScience/">Computer Science</a>
+        <a href="../ai.html">AI Tutor</a>
+      </div>
+    </nav>
+    <main class="course-main course-theme-statistics">
+      <header class="course-hero">
+        <div class="course-hero-copy">
+          <div class="course-eyebrow">
+            <span class="course-eyebrow-mark" aria-hidden="true">σ</span>
+            <span>MATH LAB <span class="course-eyebrow-divider">/</span> STATISTICS</span>
+            <span class="course-live-tag">LEARNING PATH</span>
+          </div>
+          <h1>Find the signal inside the data.</h1>
+          <p>
+            Learn how to describe variation, model uncertainty and make
+            evidence-based conclusions—from probability foundations to
+            inference.
+          </p>
+          <div class="course-pills" aria-label="Course coverage">
+            <span>Data &amp; distributions</span>
+            <span>Probability</span>
+            <span>Sampling &amp; inference</span>
+          </div>
+          <div class="course-scope-note">
+            <strong>Know the scope</strong>
+            <span>
+              Statistical methods and notation vary across courses. This
+              searchable guide is a broad study companion; check which
+              distributions and tests your syllabus requires.
+            </span>
+          </div>
+          <div class="course-tool-links" aria-label="Related Math Lab tools">
+            <a href="../statistics.html">Open statistics calculator ↗</a>
+            <a href="../graph.html">Explore graphs ↗</a>
+          </div>
+        </div>
+        <div class="course-hero-art" aria-hidden="true">
+          <div class="course-art-orbit course-art-orbit-one"></div>
+          <div class="course-art-orbit course-art-orbit-two"></div>
+          <div class="course-art-axis course-art-axis-x"></div>
+          <div class="course-art-axis course-art-axis-y"></div>
+          <span class="course-art-node course-art-node-one">μ</span>
+          <span class="course-art-node course-art-node-two">P(A)</span>
+          <span class="course-art-node course-art-node-three">σ²</span>
+          <div class="course-art-core">
+            <span>MAKE SENSE OF DATA</span>
+            <strong>σ</strong>
+            <small>sample · model · infer</small>
+          </div>
+          <div class="course-art-caption">
+            <span class="course-art-pulse"></span>
+            FROM OBSERVATIONS TO EVIDENCE
+          </div>
+        </div>
+        <div class="course-hero-stats" aria-label="Course overview">
+          <div>
+            <strong id="course-stat-chapters">20</strong>
+            <span>chapters to explore</span>
+          </div>
+          <div>
+            <strong id="course-stat-entries">100+</strong>
+            <span>key ideas &amp; formulas</span>
+          </div>
+          <div>
+            <strong>P <i>→</i> data</strong>
+            <span>from chance to conclusions</span>
+          </div>
+        </div>
+      </header>
+      <section class="course-browser" aria-label="Statistics and Probability chapter browser">
+        <aside class="course-sidebar">
+          <div class="course-sidebar-heading">
+            <span class="course-sidebar-kicker">YOUR COURSE MAP</span>
+            <span class="course-sidebar-symbol" aria-hidden="true">σ</span>
+          </div>
+          <label for="course-search">Find a topic or formula</label>
+          <input
+            id="course-search"
+            type="search"
+            placeholder="Try “standard deviation” or “binomial”"
+            autocomplete="off"
+          />
+          <label for="course-category">Explore a subject area</label>
+          <select id="course-category">
+            <option value="all">All areas</option>
+          </select>
+          <p id="course-count" class="course-count" aria-live="polite"></p>
+          <nav id="course-chapters" class="course-chapters" aria-label="Statistics chapters"></nav>
+        </aside>
+        <section class="course-detail" aria-labelledby="course-title">
+          <div id="course-empty" class="course-empty" hidden>
+            <span class="course-empty-icon" aria-hidden="true">⌕</span>
+            <h2>No matching chapter or idea</h2>
+            <p>Try a different search term or choose another course area.</p>
+          </div>
+          <div id="course-chapter-view">
+            <div class="course-chapter-topline">
+              <span id="course-category-label" class="course-category-badge"></span>
+              <span id="course-number" class="course-chapter-number"></span>
+            </div>
+            <h2 id="course-title"></h2>
+            <p id="course-summary" class="course-chapter-summary"></p>
+            <div class="course-chapter-nav">
+              <button id="course-previous" class="secondary-button" type="button">← Previous</button>
+              <span id="course-position"></span>
+              <button id="course-next" class="secondary-button" type="button">Next →</button>
+            </div>
+            <h3 id="course-items-heading" class="course-items-heading">Concepts &amp; formulas</h3>
+            <div id="course-items" class="course-items"></div>
+          </div>
+        </section>
+      </section>
+    </main>
+    <script src="../course-path.js"></script>
+    <script src="assets/statistics.js"></script>
+    <script src="../ai-widget.js"></script>
+  </body>
+</html>

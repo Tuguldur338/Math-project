@@ -1,0 +1,151 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <meta name="theme-color" content="#07111f" />
+    <meta
+      name="description"
+      content="Explore a searchable Calculus learning path covering limits, derivatives, integrals and applications."
+    />
+    <title>Calculus Path | Math Lab</title>
+    <link rel="icon" type="image/x-icon" href="/favicon.ico" />
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link
+      href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700&family=IBM+Plex+Mono:wght@400;500;600&family=Space+Grotesk:wght@400;500;600;700&display=swap"
+      rel="stylesheet"
+    />
+    <link rel="stylesheet" href="../style.css" />
+    <link rel="stylesheet" href="../course-path.css" />
+  </head>
+  <body>
+    <nav aria-label="Main navigation">
+      <a class="brand" href="../index.html" aria-label="Math Lab home">
+        <img class="brand-mark-image" src="/favicon.svg" alt="" /><span>Math Lab</span>
+      </a>
+      <div class="nav-links">
+        <a href="../index.html">Home</a>
+        <a href="../solve.html">Solve</a>
+        <a href="../graph.html">Graph</a>
+        <a href="../Mathematics/">Mathematics</a>
+        <a href="./" aria-current="page">Calculus</a>
+        <a href="../Statistics/">Statistics</a>
+        <a href="../Physics/">Physics</a>
+        <a href="../ComputerScience/">Computer Science</a>
+        <a href="../ai.html">AI Tutor</a>
+      </div>
+    </nav>
+    <main class="course-main course-theme-calculus">
+      <header class="course-hero">
+        <div class="course-hero-copy">
+          <div class="course-eyebrow">
+            <span class="course-eyebrow-mark" aria-hidden="true">∫</span>
+            <span>MATH LAB <span class="course-eyebrow-divider">/</span> CALCULUS</span>
+            <span class="course-live-tag">LEARNING PATH</span>
+          </div>
+          <h1>Measure change. Add it all back.</h1>
+          <p>
+            Follow calculus from limits and instantaneous rates to accumulated
+            area, differential equations and real-world models.
+          </p>
+          <div class="course-pills" aria-label="Course coverage">
+            <span>Limits &amp; continuity</span>
+            <span>Differentiation</span>
+            <span>Integration &amp; applications</span>
+          </div>
+          <div class="course-scope-note">
+            <strong>Know the scope</strong>
+            <span>
+              This guide covers common high-school and introductory calculus
+              topics. Techniques and notation vary between courses; use your
+              syllabus to identify required methods.
+            </span>
+          </div>
+          <div class="course-tool-links" aria-label="Related Math Lab tools">
+            <a href="../calculus.html">Open calculus calculator ↗</a>
+            <a href="../graph.html">Explore graphs ↗</a>
+          </div>
+        </div>
+        <div class="course-hero-art" aria-hidden="true">
+          <div class="course-art-orbit course-art-orbit-one"></div>
+          <div class="course-art-orbit course-art-orbit-two"></div>
+          <div class="course-art-axis course-art-axis-x"></div>
+          <div class="course-art-axis course-art-axis-y"></div>
+          <span class="course-art-node course-art-node-one">dy / dx</span>
+          <span class="course-art-node course-art-node-two">lim</span>
+          <span class="course-art-node course-art-node-three">∫ f(x) dx</span>
+          <div class="course-art-core">
+            <span>CHANGE &amp; ACCUMULATION</span>
+            <strong>∫</strong>
+            <small>local · total · connected</small>
+          </div>
+          <div class="course-art-caption">
+            <span class="course-art-pulse"></span>
+            FROM THE INSTANTANEOUS TO THE INFINITE
+          </div>
+        </div>
+        <div class="course-hero-stats" aria-label="Course overview">
+          <div>
+            <strong id="course-stat-chapters">19</strong>
+            <span>chapters to explore</span>
+          </div>
+          <div>
+            <strong id="course-stat-entries">90+</strong>
+            <span>key rules &amp; examples</span>
+          </div>
+          <div>
+            <strong>dx <i>↔</i> ∫</strong>
+            <span>rates meet accumulation</span>
+          </div>
+        </div>
+      </header>
+      <section class="course-browser" aria-label="Calculus chapter browser">
+        <aside class="course-sidebar">
+          <div class="course-sidebar-heading">
+            <span class="course-sidebar-kicker">YOUR COURSE MAP</span>
+            <span class="course-sidebar-symbol" aria-hidden="true">∫</span>
+          </div>
+          <label for="course-search">Find a topic or rule</label>
+          <input
+            id="course-search"
+            type="search"
+            placeholder="Try “chain rule” or “area”"
+            autocomplete="off"
+          />
+          <label for="course-category">Explore a subject area</label>
+          <select id="course-category">
+            <option value="all">All areas</option>
+          </select>
+          <p id="course-count" class="course-count" aria-live="polite"></p>
+          <nav id="course-chapters" class="course-chapters" aria-label="Calculus chapters"></nav>
+        </aside>
+        <section class="course-detail" aria-labelledby="course-title">
+          <div id="course-empty" class="course-empty" hidden>
+            <span class="course-empty-icon" aria-hidden="true">⌕</span>
+            <h2>No matching chapter or idea</h2>
+            <p>Try a different search term or choose another course area.</p>
+          </div>
+          <div id="course-chapter-view">
+            <div class="course-chapter-topline">
+              <span id="course-category-label" class="course-category-badge"></span>
+              <span id="course-number" class="course-chapter-number"></span>
+            </div>
+            <h2 id="course-title"></h2>
+            <p id="course-summary" class="course-chapter-summary"></p>
+            <div class="course-chapter-nav">
+              <button id="course-previous" class="secondary-button" type="button">← Previous</button>
+              <span id="course-position"></span>
+              <button id="course-next" class="secondary-button" type="button">Next →</button>
+            </div>
+            <h3 id="course-items-heading" class="course-items-heading">Rules &amp; examples</h3>
+            <div id="course-items" class="course-items"></div>
+          </div>
+        </section>
+      </section>
+    </main>
+    <script src="../course-path.js"></script>
+    <script src="assets/calculus.js"></script>
+    <script src="../ai-widget.js"></script>
+  </body>
+</html>
