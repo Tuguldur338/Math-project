@@ -89,17 +89,54 @@ http
     const { pathname } = new URL(req.url, "http://localhost");
     if (pathname === "/api/ask") return handleAskRoute(req, res);
 
-    const name = path.basename(pathname) || "index.html";
-    const type = TYPES[path.extname(name)];
-    if (!type || name === "server.js") return fail(res, 404, "Not found");
-    fs.readFile(path.join(__dirname, name), (error, file) => {
-      if (error) return fail(res, 404, "Not found");
-      // Adds the AI Tutor link to your other pages, so you don't have to edit them
-      if (type === "text/html" && !file.includes('href="ai.html"'))
-        file = file
-          .toString()
-          .replace(/Statistics<\/a\s*>/, '$&<a href="ai.html">AI Tutor</a>');
-      send(res, 200, file, type);
+    let relativePath;
+    try {
+      relativePath = decodeURIComponent(pathname).replace(/^[/\\]+/, "");
+    } catch {
+      return fail(res, 400, "Invalid path");
+    }
+    if (!relativePath) relativePath = "index.html";
+    relativePath = relativePath.replace(/[\\/]+$/, "");
+    if (
+      /^(?:Physics|ComputerScience)[\\/][^\\/]+$/.test(relativePath) &&
+      !path.extname(relativePath)
+    ) {
+      relativePath = path.join(relativePath.split(/[\\/]/)[0], "index.html");
+    }
+
+    let filePath = path.resolve(__dirname, relativePath);
+    const resolvedPath = path.relative(__dirname, filePath);
+    const segments = resolvedPath.split(path.sep);
+    if (
+      resolvedPath === ".." ||
+      resolvedPath.startsWith(".." + path.sep) ||
+      path.isAbsolute(resolvedPath) ||
+      segments.some((segment) => segment.startsWith(".")) ||
+      segments[0] === "api"
+    ) {
+      return fail(res, 404, "Not found");
+    }
+
+    fs.stat(filePath, (statError, stats) => {
+      if (statError) return fail(res, 404, "Not found");
+      if (stats.isDirectory()) filePath = path.join(filePath, "index.html");
+
+      const name = path.basename(filePath);
+      const type = TYPES[path.extname(name)];
+      if (!type || name === "server.js" || name === "ai-service.js")
+        return fail(res, 404, "Not found");
+
+      fs.readFile(filePath, (error, file) => {
+        if (error) return fail(res, 404, "Not found");
+        if (
+          type === "text/html" &&
+          !/href="(?:\.\.\/)?ai\.html"/.test(file.toString())
+        )
+          file = file
+            .toString()
+            .replace(/Statistics<\/a\s*>/, '$&<a href="ai.html">AI Tutor</a>');
+        send(res, 200, file, type);
+      });
     });
   })
   .listen(3000, "127.0.0.1", () => console.log("Open http://localhost:3000"));

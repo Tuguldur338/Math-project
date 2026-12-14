@@ -1,0 +1,12 @@
+{
+  "rewrites": [
+    {
+      "source": "/Physics/:chapter",
+      "destination": "/Physics/index.html"
+    },
+    {
+      "source": "/ComputerScience/:chapter",
+      "destination": "/ComputerScience/index.html"
+    }
+  ]
+}

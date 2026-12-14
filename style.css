@@ -1019,6 +1019,14 @@ h1 {
 .statistics-icon {
   background: #ffd18c;
 }
+.physics-icon {
+  background: #a9c5ff;
+}
+.computer-science-icon {
+  background: #c9adff;
+  font-family: var(--font-mono);
+  font-size: 0.9rem;
+}
 .card-copy {
   display: flex;
   flex-direction: column;

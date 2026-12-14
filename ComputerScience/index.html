@@ -1,0 +1,151 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <meta name="theme-color" content="#07111f" />
+    <meta
+      name="description"
+      content="Explore a visual Computer Science learning path with core school topics, algorithms, programming and systems."
+    />
+    <title>Computer Science Path | Math Lab</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link
+      href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700&family=IBM+Plex+Mono:wght@400;500;600&family=Space+Grotesk:wght@400;500;600;700&display=swap"
+      rel="stylesheet"
+    />
+    <link rel="stylesheet" href="../style.css" />
+    <link rel="stylesheet" href="../course-path.css" />
+  </head>
+  <body>
+    <nav aria-label="Main navigation">
+      <a class="brand" href="../index.html" aria-label="Math Lab home">
+        <span class="brand-mark">M</span><span>Math Lab</span>
+      </a>
+      <div class="nav-links">
+        <a href="../index.html">Home</a>
+        <a href="../solve.html">Solve</a>
+        <a href="../graph.html">Graph</a>
+        <a href="../calculus.html">Calculus</a>
+        <a href="../statistics.html">Statistics</a>
+        <a href="../Physics/">Physics</a>
+        <a href="./" aria-current="page">Computer Science</a>
+        <a href="../ai.html">AI Tutor</a>
+      </div>
+    </nav>
+    <main class="course-main course-theme-computer-science">
+      <header class="course-hero">
+        <div class="course-hero-copy">
+          <div class="course-eyebrow">
+            <span class="course-eyebrow-mark" aria-hidden="true">&lt;/&gt;</span>
+            <span>MATH LAB <span class="course-eyebrow-divider">/</span> COMPUTER SCIENCE</span>
+            <span class="course-live-tag">LEARNING PATH</span>
+          </div>
+          <h1>Think in systems. Build what’s next.</h1>
+          <p>
+            Trace how computers represent information, follow algorithms, run
+            programs and connect the world—from first principles to modern AI.
+          </p>
+          <div class="course-pills" aria-label="Course coverage">
+            <span>School foundations</span>
+            <span>GCSE to AS / A-level</span>
+            <span>Concepts, code & examples</span>
+          </div>
+          <div class="course-scope-note">
+            <strong>Know the scope</strong>
+            <span>
+              Topics and terminology differ between exam boards. This broad
+              pathway is a revision companion; check your specification for
+              required programming languages and assessed content.
+            </span>
+          </div>
+        </div>
+        <div class="course-hero-art course-art-code" aria-hidden="true">
+          <div class="course-art-orbit course-art-orbit-one"></div>
+          <div class="course-art-orbit course-art-orbit-two"></div>
+          <div class="course-art-axis course-art-axis-x"></div>
+          <div class="course-art-axis course-art-axis-y"></div>
+          <span class="course-art-node course-art-node-one">{ 01 }</span>
+          <span class="course-art-node course-art-node-two">∑</span>
+          <span class="course-art-node course-art-node-three">if (x)</span>
+          <div class="course-art-core">
+            <span>SYSTEM ONLINE</span>
+            <strong>&lt;/&gt;</strong>
+            <small>logic · data · code</small>
+          </div>
+          <div class="course-art-caption">
+            <span class="course-art-pulse"></span>
+            FROM BITS TO INTELLIGENT SYSTEMS
+          </div>
+        </div>
+        <div class="course-hero-stats" aria-label="Course overview">
+          <div>
+            <strong id="course-stat-chapters">24</strong>
+            <span>chapters to explore</span>
+          </div>
+          <div>
+            <strong id="course-stat-entries">100+</strong>
+            <span>key ideas & examples</span>
+          </div>
+          <div>
+            <strong>010 <i>→</i> AI</strong>
+            <span>from bits to big ideas</span>
+          </div>
+        </div>
+      </header>
+
+      <section class="course-browser" aria-label="Computer Science chapter and concept browser">
+        <aside class="course-sidebar">
+          <div class="course-sidebar-heading">
+            <span class="course-sidebar-kicker">YOUR COURSE MAP</span>
+            <span class="course-sidebar-symbol" aria-hidden="true">⌘</span>
+          </div>
+          <label for="course-search">Find a topic or concept</label>
+          <input
+            id="course-search"
+            type="search"
+            placeholder="Try “binary search” or “SQL”"
+            autocomplete="off"
+          />
+          <label for="course-category">Explore a subject area</label>
+          <select id="course-category">
+            <option value="all">All areas</option>
+          </select>
+          <p id="course-count" class="course-count" aria-live="polite"></p>
+          <nav id="course-chapters" class="course-chapters" aria-label="Computer Science chapters"></nav>
+        </aside>
+
+        <section class="course-detail" aria-labelledby="course-title">
+          <div id="course-empty" class="course-empty" hidden>
+            <span class="course-empty-icon" aria-hidden="true">⌕</span>
+            <h2>No matching chapter or concept</h2>
+            <p>Try a different search term or choose another course area.</p>
+          </div>
+          <div id="course-chapter-view">
+            <div class="course-chapter-topline">
+              <span id="course-category-label" class="course-category-badge"></span>
+              <span id="course-number" class="course-chapter-number"></span>
+            </div>
+            <h2 id="course-title"></h2>
+            <p id="course-summary" class="course-chapter-summary"></p>
+            <div class="course-chapter-nav">
+              <button id="course-previous" class="secondary-button" type="button">
+                ← Previous
+              </button>
+              <span id="course-position"></span>
+              <button id="course-next" class="secondary-button" type="button">
+                Next →
+              </button>
+            </div>
+            <h3 id="course-items-heading" class="course-items-heading">Concepts & examples</h3>
+            <div id="course-items" class="course-items"></div>
+          </div>
+        </section>
+      </section>
+    </main>
+    <script src="../course-path.js"></script>
+    <script src="assets/computer-science.js"></script>
+    <script src="../ai-widget.js"></script>
+  </body>
+</html>
