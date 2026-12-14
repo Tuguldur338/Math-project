@@ -14,6 +14,8 @@
           <h2>Math Lab tutor</h2>
         </div>
         <div class="ai-widget-header-actions">
+          <button id="ai-widget-minimize" class="ai-widget-icon-button" type="button" aria-label="Minimize chat" title="Minimize">−</button>
+          <button id="ai-widget-fullscreen" class="ai-widget-icon-button" type="button" aria-label="Expand tutor to full screen" aria-pressed="false" title="Full screen">⛶</button>
           <button id="ai-widget-new" class="ai-widget-icon-button" type="button" aria-label="Start a new chat" title="New chat">↺</button>
           <button id="ai-widget-close" class="ai-widget-icon-button" type="button" aria-label="Close chat">×</button>
         </div>
@@ -54,6 +56,7 @@
   const status = byId("ai-widget-status");
   const imageInput = byId("ai-widget-image");
   const imagePreview = byId("ai-widget-image-preview");
+  const fullscreenButton = byId("ai-widget-fullscreen");
   let selectedImage = null;
   const MAX_SOURCE_IMAGE_BYTES = 20 * 1024 * 1024;
   const MAX_IMAGE_DATA_LENGTH = 1400000;
@@ -106,6 +109,24 @@
     const recent = messages.slice(-20);
     if (recent.length && recent[0].role === "assistant") recent.shift();
     return recent;
+  }
+
+  function setFullscreen(fullscreen) {
+    panel.classList.toggle("is-fullscreen", fullscreen);
+    root.classList.toggle("ai-widget-fullscreen", fullscreen);
+    fullscreenButton.setAttribute("aria-pressed", String(fullscreen));
+    fullscreenButton.setAttribute(
+      "aria-label",
+      fullscreen ? "Exit full screen" : "Expand tutor to full screen",
+    );
+    fullscreenButton.title = fullscreen ? "Exit full screen" : "Full screen";
+  }
+
+  function minimizePanel() {
+    panel.hidden = true;
+    setFullscreen(false);
+    launcher.setAttribute("aria-expanded", "false");
+    launcher.focus();
   }
 
   function setBusy(busy) {
@@ -307,10 +328,12 @@
     launcher.setAttribute("aria-expanded", String(!panel.hidden));
     if (!panel.hidden) questionInput.focus();
   });
+  byId("ai-widget-minimize").addEventListener("click", minimizePanel);
+  fullscreenButton.addEventListener("click", () => {
+    setFullscreen(!panel.classList.contains("is-fullscreen"));
+  });
   byId("ai-widget-close").addEventListener("click", () => {
-    panel.hidden = true;
-    launcher.setAttribute("aria-expanded", "false");
-    launcher.focus();
+    minimizePanel();
   });
   byId("ai-widget-new").addEventListener("click", () => {
     history = [];
@@ -330,9 +353,12 @@
   });
   document.addEventListener("keydown", (event) => {
     if (event.key === "Escape" && !panel.hidden) {
-      panel.hidden = true;
-      launcher.setAttribute("aria-expanded", "false");
-      launcher.focus();
+      if (panel.classList.contains("is-fullscreen")) {
+        setFullscreen(false);
+        fullscreenButton.focus();
+      } else {
+        minimizePanel();
+      }
     }
   });
 

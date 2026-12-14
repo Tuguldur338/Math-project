@@ -463,6 +463,20 @@ h1 {
 .ai-widget-panel[hidden] {
   display: none !important;
 }
+.ai-widget-panel.is-fullscreen {
+  inset: 0;
+  z-index: 1200;
+  width: 100vw;
+  height: 100vh;
+  height: 100dvh;
+  min-height: 0;
+  border: 0;
+  border-radius: 0;
+  animation: none;
+}
+#ai-widget.ai-widget-fullscreen .ai-widget-launcher {
+  display: none;
+}
 .ai-widget-header {
   display: flex;
   align-items: center;
