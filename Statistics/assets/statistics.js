@@ -35,7 +35,7 @@ const chapters = [
     id: "tables-charts",
     category: "Descriptive statistics",
     title: "Frequency tables & data displays",
-    level: "Core",
+    level: "Core / AS / A-level",
     summary:
       "Organise observations and select a display that matches the variable type and the question.",
     items: [
@@ -51,7 +51,7 @@ const chapters = [
     id: "measures-of-center",
     category: "Descriptive statistics",
     title: "Mean, median, mode & weighted averages",
-    level: "Core",
+    level: "Core / AS / A-level",
     summary:
       "Choose a measure of centre that suits the distribution and explain how unusual values affect it.",
     items: [
@@ -67,7 +67,7 @@ const chapters = [
     id: "measures-of-spread",
     category: "Descriptive statistics",
     title: "Range, variance, standard deviation & quartiles",
-    level: "Core / Extension",
+    level: "Core / AS / A-level",
     summary:
       "Describe how spread out observations are and understand what different measures reveal.",
     items: [
@@ -83,7 +83,7 @@ const chapters = [
     id: "grouped-data-estimates",
     category: "Descriptive statistics",
     title: "Grouped data & estimated statistics",
-    level: "Core / Extension",
+    level: "Core / AS / A-level",
     summary:
       "Estimate summaries from class intervals while recognising that grouping loses information about individual observations.",
     items: [
@@ -98,7 +98,7 @@ const chapters = [
     id: "probability-basics",
     category: "Probability",
     title: "Probability rules & sample spaces",
-    level: "Core",
+    level: "Core / AS / A-level",
     summary:
       "Describe uncertainty numerically and use sample spaces, complements and event unions consistently.",
     items: [
@@ -114,7 +114,7 @@ const chapters = [
     id: "counting-combinatorics",
     category: "Probability",
     title: "Counting principles, permutations & combinations",
-    level: "Extension",
+    level: "AS / A-level",
     summary:
       "Count possible outcomes by splitting choices into stages and deciding whether order matters.",
     items: [
@@ -130,7 +130,7 @@ const chapters = [
     id: "conditional-probability",
     category: "Probability",
     title: "Conditional probability & tree diagrams",
-    level: "Core / Extension",
+    level: "Core / AS / A-level",
     summary:
       "Update probabilities when information is known and follow branches through multi-stage experiments.",
     items: [
@@ -145,7 +145,7 @@ const chapters = [
     id: "independence",
     category: "Probability",
     title: "Independence & combined events",
-    level: "Core",
+    level: "Core / AS / A-level",
     summary:
       "Distinguish independent events from mutually exclusive events and calculate combined probabilities.",
     items: [
@@ -159,8 +159,8 @@ const chapters = [
   {
     id: "random-variables-expectation",
     category: "Distributions",
-    title: "Random variables, expectation & variance",
-    level: "Core / Extension",
+    title: "Discrete random variables, expectation & variance",
+    level: "Core / AS / A-level",
     summary:
       "Summarise the possible values of a random variable and calculate its long-run mean and spread.",
     items: [
@@ -176,7 +176,7 @@ const chapters = [
     id: "binomial-distribution",
     category: "Distributions",
     title: "Binomial distribution",
-    level: "Core / Extension",
+    level: "Core / AS / A-level",
     summary:
       "Model the number of successes in a fixed number of independent trials with the same success probability.",
     items: [
@@ -221,7 +221,7 @@ const chapters = [
     id: "normal-distribution",
     category: "Distributions",
     title: "Normal distribution & standard scores",
-    level: "Core / Extension",
+    level: "Core / AS / A-level",
     summary:
       "Standardise values from a normal model and use cumulative probabilities to compare observations with the distribution.",
     items: [

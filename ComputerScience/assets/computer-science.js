@@ -3,7 +3,7 @@ const chapters = [
     id: "computational-thinking",
     category: "Foundations",
     title: "Computational thinking & problem-solving",
-    level: "Core / GCSE",
+    level: "Core / GCSE / AS / A-level",
     summary:
       "Turn a complex problem into precise, manageable steps using decomposition, abstraction and pattern recognition.",
     items: [
@@ -18,7 +18,7 @@ const chapters = [
     id: "data-representation",
     category: "Data & representation",
     title: "Binary, number systems & data representation",
-    level: "Core / GCSE",
+    level: "Core / GCSE / AS / A-level",
     summary:
       "Understand how text, numbers and images become bit patterns, and practise converting between common number systems.",
     items: [
@@ -34,7 +34,7 @@ const chapters = [
     id: "text-images-sound",
     category: "Data & representation",
     title: "Text, images, sound & file size",
-    level: "Core / GCSE",
+    level: "Core / GCSE / AS / A-level",
     summary:
       "Explore character encoding, image pixels, digital audio and the trade-offs involved in storing rich media.",
     items: [
@@ -50,7 +50,7 @@ const chapters = [
     id: "compression-encryption",
     category: "Data & representation",
     title: "Compression, encryption & checksums",
-    level: "Core / GCSE",
+    level: "Core / GCSE / AS / A-level",
     summary:
       "Reduce storage or transmission size while preserving useful information, and distinguish protection methods.",
     items: [
@@ -66,7 +66,7 @@ const chapters = [
     id: "computer-architecture",
     category: "Computer systems",
     title: "Computer architecture & the CPU",
-    level: "Core / GCSE",
+    level: "Core / GCSE / AS / A-level",
     summary:
       "Follow instructions through the processor and understand how registers, buses and the clock coordinate work.",
     items: [
@@ -83,7 +83,7 @@ const chapters = [
     id: "memory-storage",
     category: "Computer systems",
     title: "Memory, storage & performance",
-    level: "Core / GCSE",
+    level: "Core / GCSE / AS / A-level",
     summary:
       "Compare fast temporary memory with persistent storage, then connect capacity and access time to system needs.",
     items: [
@@ -99,7 +99,7 @@ const chapters = [
     id: "operating-systems",
     category: "Computer systems",
     title: "Operating systems & system software",
-    level: "Core / GCSE",
+    level: "Core / GCSE / AS / A-level",
     summary:
       "See how system software manages hardware, files, users and running programs.",
     items: [
@@ -115,7 +115,7 @@ const chapters = [
     id: "logic-gates",
     category: "Computer systems",
     title: "Boolean logic & logic gates",
-    level: "Core / GCSE",
+    level: "Core / GCSE / AS / A-level",
     summary:
       "Model digital decisions with truth tables and combine gates to build simple logic circuits.",
     items: [
@@ -131,7 +131,7 @@ const chapters = [
     id: "networks-internet",
     category: "Networks & security",
     title: "Networks, the internet & protocols",
-    level: "Core / GCSE",
+    level: "Core / GCSE / AS / A-level",
     summary:
       "Understand how devices share data, how packets travel and how common network protocols support communication.",
     items: [
@@ -148,7 +148,7 @@ const chapters = [
     id: "cybersecurity",
     category: "Networks & security",
     title: "Cybersecurity & data privacy",
-    level: "Core / GCSE",
+    level: "Core / GCSE / AS / A-level",
     summary:
       "Recognise common threats and match them with sensible technical and human safeguards.",
     items: [
@@ -165,7 +165,7 @@ const chapters = [
     id: "programming-fundamentals",
     category: "Programming",
     title: "Programming fundamentals & data types",
-    level: "Core / GCSE",
+    level: "Core / GCSE / AS / A-level",
     summary:
       "Represent information in a program, use variables and operators, and turn problem steps into readable code.",
     items: [
@@ -182,7 +182,7 @@ const chapters = [
     id: "programming-control",
     category: "Programming",
     title: "Selection, iteration & subprograms",
-    level: "Core / GCSE",
+    level: "Core / GCSE / AS / A-level",
     summary:
       "Control the order in which instructions run with decisions, loops and reusable procedures.",
     items: [
@@ -199,7 +199,7 @@ const chapters = [
     id: "algorithms",
     category: "Algorithms",
     title: "Algorithms: searching & sorting",
-    level: "Core / GCSE",
+    level: "Core / GCSE / AS / A-level",
     summary:
       "Trace standard algorithms carefully, state their preconditions and choose an approach that fits the data.",
     items: [
@@ -232,7 +232,7 @@ const chapters = [
     id: "data-structures",
     category: "Algorithms",
     title: "Data structures: arrays, lists, stacks & queues",
-    level: "Core / GCSE",
+    level: "Core / GCSE / AS / A-level",
     summary:
       "Select a structure that makes the operations needed by a problem clear and efficient.",
     items: [
@@ -264,7 +264,7 @@ const chapters = [
     id: "databases-sql",
     category: "Data & software",
     title: "Databases, tables & SQL",
-    level: "Core / GCSE",
+    level: "Core / GCSE / AS / A-level",
     summary:
       "Model structured data and use query language concepts to retrieve, add, change and remove records.",
     items: [
@@ -297,7 +297,7 @@ const chapters = [
     id: "software-development",
     category: "Data & software",
     title: "Software development, testing & debugging",
-    level: "Core / GCSE",
+    level: "Core / GCSE / AS / A-level",
     summary:
       "Plan, build and improve software systematically, using tests to find problems before release.",
     items: [
@@ -347,7 +347,7 @@ const chapters = [
     id: "ethics-law-sustainability",
     category: "Society & ethics",
     title: "Ethics, law, accessibility & sustainability",
-    level: "Core / GCSE",
+    level: "Core / GCSE / AS / A-level",
     summary:
       "Consider the wider effects of computing: who benefits, who may be harmed and what responsible design requires.",
     items: [
@@ -389,6 +389,36 @@ const chapters = [
       ["Redundancy", "extra component or route for resilience", "Can help a service continue after a failure, but must be designed and tested."],
       ["Load balancing", "spread requests across resources", "Can improve capacity and availability when health checks and routing are configured well."],
       ["Edge computing", "process data closer to where it is produced", "Can reduce response time or network traffic for some applications."],
+    ],
+  },
+  {
+    id: "file-processing",
+    category: "Data & software",
+    title: "File organisation & processing",
+    level: "AS / A-level",
+    summary:
+      "Choose an access method and process file records reliably while accounting for the storage format.",
+    items: [
+      ["Sequential access", "read records in order", "Suitable when a process needs to examine most or all of a file."],
+      ["Random access", "locate a record by key or position", "Can retrieve selected records without reading the whole file."],
+      ["Text file", "characters arranged as lines or delimited fields", "The program must parse separators and validate each field."],
+      ["Binary file", "data stored in a defined byte representation", "Programs need a matching format to interpret the stored values."],
+      ["End-of-file handling", "read until the end marker or file state", "Check for end-of-file before processing a read that has no record."],
+    ],
+  },
+  {
+    id: "recursion-advanced-programming",
+    category: "Programming",
+    title: "Recursion & advanced programming",
+    level: "AS / A-level",
+    summary:
+      "Understand recursive algorithms and use structured data and modular design to solve larger problems.",
+    items: [
+      ["Base case", "condition that returns without another recursive call", "Every recursive process needs a reachable base case to stop."],
+      ["Recursive case", "solve a smaller version of the same problem", "Each call should move toward a base case."],
+      ["Call stack", "stores each active call’s state", "Deep recursion uses stack space and can exceed implementation limits."],
+      ["Abstract data type", "defined values and operations, independent of implementation", "A stack is specified by operations such as push and pop, regardless of how it is stored."],
+      ["Modular design", "small components with clear interfaces", "Modules can be developed and tested independently when their contracts are explicit."],
     ],
   },
 ];

@@ -96,7 +96,7 @@ const chapters = [
     id: "quadratics-polynomials",
     category: "Algebra",
     title: "Quadratics & polynomials",
-    level: "Core / Extension",
+    level: "Core / AS / A-level",
     summary:
       "Factorise, solve and interpret quadratic expressions, including their roots, turning points and graph shape.",
     items: [
@@ -112,7 +112,7 @@ const chapters = [
     id: "sequences-series",
     category: "Algebra",
     title: "Sequences & series",
-    level: "Core / Extension",
+    level: "Core / AS / A-level",
     summary:
       "Describe patterns with term-to-term rules, nth terms and sums of arithmetic or geometric sequences.",
     items: [
@@ -128,7 +128,7 @@ const chapters = [
     id: "functions-transformations",
     category: "Functions & graphs",
     title: "Functions, notation & transformations",
-    level: "Core / Extension",
+    level: "Core / AS / A-level",
     summary:
       "Read function notation, compose and invert functions, and predict how transformations change graphs.",
     items: [
@@ -144,7 +144,7 @@ const chapters = [
     id: "coordinate-geometry",
     category: "Functions & graphs",
     title: "Coordinate geometry & straight lines",
-    level: "Core",
+    level: "Core / AS / A-level",
     summary:
       "Use coordinates, gradients and line equations to describe geometric relationships in the plane.",
     items: [
@@ -202,6 +202,36 @@ const chapters = [
       ["Pythagoras", "a² + b² = c²", "For a right-angled triangle, c is the hypotenuse."],
       ["Find an angle", "θ = sin⁻¹(opposite/hypotenuse)", "Use inverse trigonometric functions with the correct calculator mode."],
       ["Exact values", "sin 30° = 1/2 · cos 60° = 1/2", "Learn common exact values for 0°, 30°, 45°, 60° and 90°."],
+    ],
+  },
+  {
+    id: "circular-measure",
+    category: "Geometry & measure",
+    title: "Circular measure",
+    level: "AS / A-level",
+    summary:
+      "Use radians to measure angles and calculate arc lengths and sector areas.",
+    items: [
+      ["Radians", "θ = s/r", "The radian measure is the arc length s divided by the radius r."],
+      ["Degrees to radians", "θ radians = θ × π/180", "Convert degrees to radians before using calculus or circular-measure formulas."],
+      ["Arc length", "s = rθ", "Use θ in radians and r in consistent length units."],
+      ["Sector area", "A = ½r²θ", "Use θ in radians; the result has square units."],
+      ["Full turn", "2π radians = 360°", "A half-turn is π radians and a quarter-turn is π/2 radians."],
+    ],
+  },
+  {
+    id: "trigonometric-functions-identities",
+    category: "Functions & graphs",
+    title: "Trigonometric functions, identities & equations",
+    level: "AS / A-level",
+    summary:
+      "Work with trigonometric graphs, identities and equations over a stated interval.",
+    items: [
+      ["Sine and cosine identity", "sin²x + cos²x = 1", "Use this identity to rewrite expressions or relate sine and cosine."],
+      ["Tangent identity", "tan x = sin x / cos x", "The ratio is defined where cos x ≠ 0."],
+      ["Double-angle identity", "sin 2x = 2sin x cos x", "A common identity for simplifying products and equations."],
+      ["Period of sine and cosine", "2π radians", "The graphs repeat every 2π; tan x repeats every π."],
+      ["Solve a trigonometric equation", "find all roots in the stated interval", "Use periodicity and symmetry to include every solution in the requested range."],
     ],
   },
   {

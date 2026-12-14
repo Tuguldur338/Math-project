@@ -33,7 +33,7 @@ const chapters = [
     id: "first-principles",
     category: "Differentiation",
     title: "Derivative from first principles",
-    level: "Core",
+    level: "Core / AS / A-level",
     summary:
       "Derive a gradient function directly from the difference quotient and connect it to the tangent at a point.",
     items: [
@@ -48,7 +48,7 @@ const chapters = [
     id: "basic-derivative-rules",
     category: "Differentiation",
     title: "Power, constant & sum rules",
-    level: "Core",
+    level: "Core / AS / A-level",
     summary:
       "Differentiate polynomials efficiently using linearity and the power rule.",
     items: [
@@ -78,7 +78,7 @@ const chapters = [
     id: "trig-exponential-log-derivatives",
     category: "Differentiation",
     title: "Trigonometric, exponential & logarithmic derivatives",
-    level: "Core / Extension",
+    level: "Core / AS / A-level",
     summary:
       "Differentiate common trigonometric and exponential functions, remembering the chain rule for composite inputs.",
     items: [
@@ -108,7 +108,7 @@ const chapters = [
     id: "tangents-normals",
     category: "Applications",
     title: "Tangents, normals & local linearity",
-    level: "Core",
+    level: "Core / AS / A-level",
     summary:
       "Use derivatives to write tangent and normal equations and approximate a smooth curve near a known point.",
     items: [
@@ -123,7 +123,7 @@ const chapters = [
     id: "stationary-points-curve-sketching",
     category: "Applications",
     title: "Stationary points & curve sketching",
-    level: "Core",
+    level: "Core / AS / A-level",
     summary:
       "Locate stationary points, classify their local behaviour and combine derivative information to sketch a curve.",
     items: [
@@ -153,7 +153,7 @@ const chapters = [
     id: "antiderivatives",
     category: "Integration",
     title: "Antiderivatives & indefinite integrals",
-    level: "Core",
+    level: "Core / AS / A-level",
     summary:
       "Reverse differentiation to find families of functions whose derivative is a given expression.",
     items: [
@@ -168,7 +168,7 @@ const chapters = [
     id: "integration-rules",
     category: "Integration",
     title: "Integration rules & standard forms",
-    level: "Core / Extension",
+    level: "Core / AS / A-level",
     summary:
       "Use linearity and standard antiderivatives to integrate sums, powers, trigonometric and exponential functions.",
     items: [
@@ -228,7 +228,7 @@ const chapters = [
     id: "definite-integrals-ftc",
     category: "Integration",
     title: "Definite integrals & the Fundamental Theorem",
-    level: "Core",
+    level: "Core / AS / A-level",
     summary:
       "Evaluate accumulated signed change by finding an antiderivative and applying the interval’s endpoints.",
     items: [

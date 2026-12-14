@@ -3,6 +3,7 @@ const chapters = [
     id: "physical-quantities",
     category: "Foundations",
     title: "Physical quantities, units & scalars",
+    level: "Core / AS / A-level",
     summary:
       "Build the language of physics: SI quantities, dimensions, vectors, and the units used throughout the course.",
     formulas: [
@@ -17,6 +18,7 @@ const chapters = [
     id: "measurement-uncertainty",
     category: "Foundations",
     title: "Measurement & uncertainty",
+    level: "Core / AS / A-level",
     summary:
       "Record measurements with sensible precision and combine uncertainties consistently.",
     formulas: [
@@ -31,6 +33,7 @@ const chapters = [
     id: "kinematics",
     category: "Mechanics",
     title: "Motion in a straight line",
+    level: "Core / AS / A-level",
     summary:
       "Describe displacement, velocity, and acceleration, and interpret gradient and area on motion graphs.",
     formulas: [
@@ -46,6 +49,7 @@ const chapters = [
     id: "projectile-motion",
     category: "Mechanics",
     title: "Projectile motion",
+    level: "Core / AS / A-level",
     summary:
       "Split a launch into independent horizontal and vertical motions; air resistance is neglected.",
     formulas: [
@@ -60,6 +64,7 @@ const chapters = [
     id: "forces-momentum",
     category: "Mechanics",
     title: "Forces, Newton’s laws & momentum",
+    level: "Core / AS / A-level",
     summary:
       "Connect resultant force to changes in motion, and use momentum conservation for interactions.",
     formulas: [
@@ -75,6 +80,7 @@ const chapters = [
     id: "moments-equilibrium",
     category: "Mechanics",
     title: "Moments & equilibrium",
+    level: "Core / AS / A-level",
     summary:
       "Use turning effects and force balance to solve statics problems.",
     formulas: [
@@ -89,6 +95,7 @@ const chapters = [
     id: "work-energy-power",
     category: "Mechanics",
     title: "Work, energy & power",
+    level: "Core / AS / A-level",
     summary:
       "Track energy transfers and relate work done to forces and power.",
     formulas: [
@@ -104,6 +111,7 @@ const chapters = [
     id: "materials",
     category: "Mechanics",
     title: "Materials & elasticity",
+    level: "Core / AS / A-level",
     summary:
       "Describe deformation using stress, strain, elastic constants, and stored energy.",
     formulas: [
@@ -149,6 +157,7 @@ const chapters = [
     id: "fluids-pressure",
     category: "Matter & thermal",
     title: "Pressure, fluids & flow",
+    level: "Core / AS / A-level",
     summary:
       "Understand pressure in solids and fluids, buoyancy, and ideal steady-flow models.",
     formulas: [
@@ -163,6 +172,7 @@ const chapters = [
     id: "thermal-physics",
     category: "Matter & thermal",
     title: "Thermal properties of matter",
+    level: "Core / AS / A-level",
     summary:
       "Calculate energy transfer during temperature change and changes of state.",
     formulas: [
@@ -177,6 +187,7 @@ const chapters = [
     id: "ideal-gases",
     category: "Matter & thermal",
     title: "Ideal gases & kinetic theory",
+    level: "Core / AS / A-level",
     summary:
       "Relate gas pressure, volume, temperature, and the motion of microscopic particles.",
     formulas: [
@@ -207,6 +218,7 @@ const chapters = [
     id: "wave-properties",
     category: "Waves & optics",
     title: "Wave properties",
+    level: "Core / AS / A-level",
     summary:
       "Connect wave speed, frequency, wavelength, phase, and energy transport.",
     formulas: [
@@ -236,6 +248,7 @@ const chapters = [
     id: "geometric-optics",
     category: "Waves & optics",
     title: "Geometric optics & lenses",
+    level: "Core / AS / A-level",
     summary:
       "Trace rays through boundaries and thin lenses; pay attention to sign conventions.",
     formulas: [
@@ -251,6 +264,7 @@ const chapters = [
     id: "electric-circuits",
     category: "Electricity & magnetism",
     title: "Electric charge, current & circuits",
+    level: "Core / AS / A-level",
     summary:
       "Relate charge flow to current, potential difference, resistance, and electrical energy.",
     formulas: [
@@ -267,6 +281,7 @@ const chapters = [
     id: "emf-resistivity",
     category: "Electricity & magnetism",
     title: "EMF, internal resistance & resistivity",
+    level: "Core / AS / A-level",
     summary:
       "Model real sources and explain how a wire’s dimensions and material affect resistance.",
     formulas: [
@@ -281,6 +296,7 @@ const chapters = [
     id: "electric-fields",
     category: "Electricity & magnetism",
     title: "Electric fields & potential",
+    level: "Core / AS / A-level",
     summary:
       "Describe forces and energy in uniform and radial electric fields.",
     formulas: [
@@ -369,6 +385,36 @@ const chapters = [
       ["Maximum photoelectron energy", "Eₖ,max = eVs", "Stopping potential Vs for an electron of charge magnitude e."],
       ["de Broglie wavelength", "λ = h / p", "Matter-wave wavelength for a particle with momentum p."],
       ["Electronvolt", "1 eV = 1.602 × 10⁻¹⁹ J", "Energy gained by one elementary charge moving through 1 V."],
+    ],
+  },
+  {
+    id: "particle-physics",
+    category: "Modern physics",
+    title: "Particle physics & fundamental interactions",
+    level: "AS / A-level",
+    summary:
+      "Classify particles, use conservation rules in particle interactions and connect matter to its fundamental constituents.",
+    formulas: [
+      ["Quarks", "up, down, charm, strange, top, bottom", "Hadrons are made from quarks; protons and neutrons are baryons."],
+      ["Baryons and mesons", "baryon = 3 quarks · meson = quark + antiquark", "These are hadron families held together by the strong interaction."],
+      ["Leptons", "electron · muon · tau · neutrinos", "Leptons are not made of quarks and do not experience the strong interaction."],
+      ["Conservation in interactions", "charge · baryon number · lepton number", "Check the relevant conserved quantities on both sides of a particle equation."],
+      ["Antiparticles", "same mass · opposite charge and quantum numbers", "Pair creation and annihilation obey conservation of energy and momentum."],
+    ],
+  },
+  {
+    id: "physics-practical-skills",
+    category: "Foundations",
+    title: "Practical skills, graphs & uncertainty",
+    level: "AS / A-level",
+    summary:
+      "Plan measurements, process data and use graphs and uncertainties to judge the quality of experimental evidence.",
+    formulas: [
+      ["Gradient from a graph", "gradient = Δy / Δx", "Use a large triangle on the best-fit line and include units."],
+      ["Percentage uncertainty", "(absolute uncertainty / measured value) × 100%", "For products and quotients, percentage uncertainties are commonly combined."],
+      ["Repeated measurements", "mean = Σx / n", "Repeated readings help estimate random variation; investigate anomalous results rather than silently discarding them."],
+      ["Linearisation", "transform variables to y = mx + c", "A straight-line graph can reveal a relationship and allow a parameter to be found from its gradient."],
+      ["Significant figures", "report precision consistent with measurements", "Do not imply greater precision than the instruments and uncertainty support."],
     ],
   },
   {
