@@ -84,9 +84,11 @@
   position: static;
   min-height: 100px;
   flex-direction: column;
+  flex-wrap: nowrap;
   gap: 5px;
   align-items: stretch;
   justify-content: flex-start;
+  overflow-x: hidden;
   overflow-y: auto;
   padding-right: 3px;
   padding: 0;
