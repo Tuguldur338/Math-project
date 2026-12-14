@@ -642,6 +642,68 @@
   gap: 16px;
   grid-template-columns: minmax(240px, 300px) minmax(0, 1fr);
 }
+.course-level-control {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 14px 24px;
+  padding: 16px 18px;
+  background:
+    radial-gradient(ellipse at 100% 0, rgba(var(--course-rgb), 0.1), transparent 50%),
+    linear-gradient(145deg, rgba(18, 37, 60, 0.92), rgba(9, 21, 37, 0.96));
+  border: 1px solid rgba(var(--course-rgb), 0.2);
+  border-radius: 16px;
+}
+.course-level-copy {
+  min-width: 0;
+}
+.course-level-copy h2 {
+  margin: 0 0 3px;
+  color: var(--course-accent);
+  font: 600 0.65rem var(--font-mono);
+  letter-spacing: 0.1em;
+}
+.course-level-copy p {
+  margin: 0;
+  color: #aebed1;
+  font-size: 0.75rem;
+  line-height: 1.45;
+}
+.course-level-copy .course-level-hint {
+  margin-top: 3px;
+  color: #8095ad;
+  font-size: 0.65rem;
+}
+.course-level-segments {
+  display: grid;
+  flex: 0 1 540px;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  min-width: 0;
+  padding: 4px;
+  background: rgba(4, 12, 23, 0.7);
+  border: 1px solid rgba(150, 182, 218, 0.16);
+  border-radius: 12px;
+}
+.course-level-option {
+  min-width: 0;
+  margin: 0;
+  padding: 9px 10px;
+  color: #aebed1;
+  background: transparent;
+  border: 1px solid transparent;
+  border-radius: 8px;
+  font: 600 0.72rem/1.3 var(--font-body);
+  transition: color 150ms ease, background 150ms ease, box-shadow 150ms ease;
+}
+.course-level-option:hover:not([aria-pressed="true"]) {
+  color: var(--ink);
+  background: rgba(var(--course-rgb), 0.08);
+}
+.course-level-option[aria-pressed="true"] {
+  color: #09111f;
+  background: var(--course-accent);
+  box-shadow: 0 5px 16px rgba(var(--course-rgb), 0.2);
+}
 .course-sidebar,
 .course-detail {
   background:
@@ -847,6 +909,14 @@
     gap: 8px 14px;
     padding: 28px;
   }
+  .course-level-control {
+    align-items: stretch;
+    flex-direction: column;
+  }
+  .course-level-segments {
+    flex-basis: auto;
+    width: 100%;
+  }
   .course-hero-art {
     min-height: 300px;
   }
@@ -873,6 +943,13 @@
 @media (max-width: 520px) {
   .course-main {
     padding: 12px;
+  }
+  .course-level-control {
+    padding: 13px;
+  }
+  .course-level-option {
+    padding: 8px 5px;
+    font-size: 0.65rem;
   }
   .course-hero {
     padding: 22px 18px;

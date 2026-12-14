@@ -12,6 +12,12 @@ window.initCoursePath = function initCoursePath({
   const chapterList = $("course-chapters");
   const itemList = $("course-items");
   const entriesOf = (chapter) => chapter.formulas || chapter.items || [];
+  const levelsOf = (chapter) => {
+    const levels = entriesOf(chapter).map(
+      (entry) => entry[4] || chapter.level || "Core",
+    );
+    return levels.length ? levels : [chapter.level || "Core"];
+  };
   const levelRank = (level = "Core") => {
     const normalized = level.toLowerCase().trim();
     if (normalized === "core / extension") return 1;
@@ -21,16 +27,61 @@ window.initCoursePath = function initCoursePath({
   };
   const orderedChapters = chapters
     .map((chapter, index) => {
-      const levels = entriesOf(chapter).map(
-        (entry) => entry[4] || chapter.level || "Core",
-      );
-      const rank = levels.length
-        ? Math.min(...levels.map(levelRank))
-        : levelRank(chapter.level);
+      const rank = Math.min(...levelsOf(chapter).map(levelRank));
       return { chapter, index, rank };
     })
     .sort((left, right) => left.rank - right.rank || left.index - right.index)
     .map(({ chapter }) => chapter);
+  const courseLevelOptions = [
+    { value: "all", label: "All topics" },
+    { value: "core", label: "Core / IGCSE" },
+    { value: "advanced", label: "AS / A-level+" },
+  ];
+  let selectedCourseLevel = "all";
+  const courseLevelButtons = [];
+  const levelControl = document.createElement("section");
+  levelControl.className = "course-level-control";
+  levelControl.setAttribute("aria-labelledby", "course-level-heading");
+
+  const levelCopy = document.createElement("div");
+  levelCopy.className = "course-level-copy";
+  const levelHeading = document.createElement("h2");
+  levelHeading.id = "course-level-heading";
+  levelHeading.textContent = "CHOOSE YOUR COURSE LEVEL";
+  const levelDescription = document.createElement("p");
+  levelDescription.textContent = "Filter chapters to match your course.";
+  const levelHint = document.createElement("p");
+  levelHint.className = "course-level-hint";
+  levelHint.textContent = "Advanced includes AS/A-level and extension topics.";
+  levelCopy.append(levelHeading, levelDescription, levelHint);
+
+  const levelGroup = document.createElement("div");
+  levelGroup.className = "course-level-segments";
+  levelGroup.setAttribute("role", "group");
+  levelGroup.setAttribute("aria-label", "Filter topics by course level");
+  for (const option of courseLevelOptions) {
+    const button = document.createElement("button");
+    button.className = "course-level-option";
+    button.type = "button";
+    button.dataset.courseLevel = option.value;
+    button.setAttribute("aria-pressed", String(option.value === "all"));
+    button.textContent = option.label;
+    button.addEventListener("click", () => {
+      selectedCourseLevel = option.value;
+      courseLevelButtons.forEach((levelButton) => {
+        levelButton.setAttribute(
+          "aria-pressed",
+          String(levelButton === button),
+        );
+      });
+      render();
+    });
+    courseLevelButtons.push(button);
+    levelGroup.append(button);
+  }
+  levelControl.append(levelCopy, levelGroup);
+  const heroCopy = document.querySelector(".course-hero-copy");
+  heroCopy.insertBefore(levelControl, heroCopy.querySelector(".course-scope-note"));
   let activeChapterId = "";
 
   if (!chapters.length) throw new Error(`${name} course path has no chapters.`);
@@ -55,6 +106,15 @@ window.initCoursePath = function initCoursePath({
     const query = searchInput.value.trim().toLowerCase();
     const category = categorySelect.value;
     return orderedChapters.filter((chapter) => {
+      if (selectedCourseLevel !== "all") {
+        const levelMatches = levelsOf(chapter).some((level) => {
+          const normalized = level.toLowerCase();
+          return selectedCourseLevel === "core"
+            ? /\b(core|gcse|igcse)\b/.test(normalized)
+            : /\b(as|a-level|extension)\b/.test(normalized);
+        });
+        if (!levelMatches) return false;
+      }
       if (category !== "all" && chapter.category !== category) return false;
       if (!query) return true;
       const searchable = [
