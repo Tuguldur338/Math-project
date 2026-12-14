@@ -40,7 +40,7 @@
         </div>
         <div id="ai-widget-image-preview" class="ai-image-preview" hidden></div>
         <div class="ai-widget-form-footer">
-          <p id="ai-widget-status" role="status">Enter to send · Shift+Enter for a new line</p>
+          <p id="ai-widget-status" class="ai-widget-status" role="status">Enter to send · Shift+Enter for a new line</p>
           <button id="ai-widget-send" type="submit" aria-label="Send question">Send <span aria-hidden="true">↗</span></button>
         </div>
       </form>
@@ -67,6 +67,12 @@
     : "/api/ask";
   let history = [];
   let isSending = false;
+
+  function setStatus(message, tone = "") {
+    status.textContent = message;
+    status.classList.remove("is-error", "is-success", "is-progress");
+    if (tone) status.classList.add(`is-${tone}`);
+  }
 
   function getApiConnectionError() {
     if (isLocalLiveServer || isLocalhost) {
@@ -234,21 +240,23 @@
     const file = event.target.files[0];
     if (!file) return;
     if (history.filter((message) => message.image).length >= 3) {
-      status.textContent =
-        "This chat already has 3 photos. Start a new chat to attach more.";
+      setStatus(
+        "This chat already has 3 photos. Start a new chat to attach more.",
+        "error",
+      );
       event.target.value = "";
       return;
     }
 
     selectedImage = null;
     renderImagePreview();
-    status.textContent = "Preparing photo…";
+    setStatus("Preparing photo…", "progress");
     try {
       selectedImage = await prepareImage(file);
-      status.textContent = "Photo ready. Add a question or send it as is.";
+      setStatus("Photo ready. Add a question or send it as is.", "success");
       renderImagePreview();
     } catch (error) {
-      status.textContent = `Couldn’t attach photo: ${error.message}`;
+      setStatus(`Couldn’t attach photo: ${error.message}`, "error");
     } finally {
       event.target.value = "";
     }
@@ -260,7 +268,7 @@
     if (isSending) return;
     const question = questionInput.value.trim();
     if (!question && !selectedImage) {
-      status.textContent = "Type a question or attach a photo first.";
+      setStatus("Type a question or attach a photo first.", "error");
       questionInput.focus();
       return;
     }
@@ -284,7 +292,7 @@
     typing.textContent = "Thinking…";
     conversation.append(typing);
     conversation.scrollTop = conversation.scrollHeight;
-    status.textContent = "The tutor is working on it…";
+    setStatus("The tutor is working on it…", "progress");
     setBusy(true);
 
     try {
@@ -323,11 +331,13 @@
       questionInput.value = "";
       selectedImage = null;
       renderImagePreview();
-      status.textContent = "Ready for another question.";
+      setStatus("Ready for another question.", "success");
     } catch (error) {
       renderHistory();
-      status.textContent =
-        `Couldn’t get a response: ${error.message} Your question is still here to retry.`;
+      setStatus(
+        `Couldn’t get a response: ${error.message} Your question is still here to retry.`,
+        "error",
+      );
     } finally {
       setBusy(false);
     }
@@ -350,7 +360,7 @@
     questionInput.value = "";
     selectedImage = null;
     renderImagePreview();
-    status.textContent = "New chat started.";
+    setStatus("New chat started.", "success");
     renderHistory();
     questionInput.focus();
   });

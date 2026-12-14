@@ -27,6 +27,13 @@ function getMissingApiError() {
   return "This deployment is missing its /api/ask function. Deploy the latest project code and check the deployment logs.";
 }
 
+function setChatStatus(message, tone = "") {
+  const status = $("chat-status");
+  status.textContent = message;
+  status.classList.remove("is-error", "is-success", "is-progress");
+  if (tone) status.classList.add(`is-${tone}`);
+}
+
 function appendMessage(role, content, image) {
   const message = document.createElement("article");
   message.className =
@@ -171,21 +178,23 @@ $("question-image").addEventListener("change", async (event) => {
   const file = event.target.files[0];
   if (!file) return;
   if (history.filter((message) => message.image).length >= 3) {
-    $("chat-status").textContent =
-      "This chat already has 3 photos. Start a new chat to attach more.";
+    setChatStatus(
+      "This chat already has 3 photos. Start a new chat to attach more.",
+      "error",
+    );
     event.target.value = "";
     return;
   }
 
   selectedImage = null;
   renderImagePreview();
-  $("chat-status").textContent = "Preparing photo…";
+  setChatStatus("Preparing photo…", "progress");
   try {
     selectedImage = await prepareImage(file);
-    $("chat-status").textContent = "Photo ready. Add a question or send it as is.";
+    setChatStatus("Photo ready. Add a question or send it as is.", "success");
     renderImagePreview();
   } catch (error) {
-    $("chat-status").textContent = `Couldn’t attach photo: ${error.message}`;
+    setChatStatus(`Couldn’t attach photo: ${error.message}`, "error");
   } finally {
     event.target.value = "";
   }
@@ -198,7 +207,7 @@ async function askTutor(event) {
 
   const question = $("question").value.trim();
   if (!question && !selectedImage) {
-    $("chat-status").textContent = "Type a question or attach a photo first.";
+    setChatStatus("Type a question or attach a photo first.", "error");
     $("question").focus();
     return;
   }
@@ -222,7 +231,7 @@ async function askTutor(event) {
   typing.textContent = "Thinking through it…";
   $("conversation").append(typing);
   typing.scrollIntoView({ block: "nearest", behavior: "smooth" });
-  $("chat-status").textContent = "The tutor is working on your question…";
+  setChatStatus("The tutor is working on your question…", "progress");
   setBusy(true);
 
   try {
@@ -266,11 +275,13 @@ async function askTutor(event) {
     $("question").value = "";
     selectedImage = null;
     renderImagePreview();
-    $("chat-status").textContent = "Ready for your next question.";
+    setChatStatus("Ready for your next question.", "success");
   } catch (error) {
     renderConversation(history);
-    $("chat-status").textContent =
-      `Couldn’t get a response: ${error.message} Your question is still here so you can retry.`;
+    setChatStatus(
+      `Couldn’t get a response: ${error.message} Your question is still here so you can retry.`,
+      "error",
+    );
   } finally {
     setBusy(false);
   }
@@ -287,7 +298,7 @@ $("new").addEventListener("click", () => {
   $("question").value = "";
   selectedImage = null;
   renderImagePreview();
-  $("chat-status").textContent = "New chat started.";
+  setChatStatus("New chat started.", "success");
   renderConversation(history);
   $("question").focus();
 });

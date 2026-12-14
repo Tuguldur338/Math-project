@@ -329,6 +329,36 @@ h1 {
 .chat-form-footer p {
   margin: 0;
 }
+.ai-status,
+.ai-widget-status {
+  min-width: 0;
+  padding: 8px 10px;
+  border: 1px solid transparent;
+  border-radius: 9px;
+  transition:
+    color 150ms ease,
+    background-color 150ms ease,
+    border-color 150ms ease;
+  overflow-wrap: anywhere;
+}
+.ai-status.is-error,
+.ai-widget-status.is-error {
+  color: #ffd3d0;
+  background: rgba(255, 112, 112, 0.1);
+  border-color: rgba(255, 112, 112, 0.3);
+}
+.ai-status.is-success,
+.ai-widget-status.is-success {
+  color: #9af0d2;
+  background: rgba(116, 230, 193, 0.07);
+  border-color: rgba(116, 230, 193, 0.2);
+}
+.ai-status.is-progress,
+.ai-widget-status.is-progress {
+  color: #b7c8dc;
+  background: rgba(130, 165, 201, 0.07);
+  border-color: rgba(130, 165, 201, 0.16);
+}
 .chat-form-footer button {
   flex: 0 0 auto;
   margin: 0;
@@ -646,6 +676,10 @@ h1 {
   margin: 0;
   color: var(--muted);
   font-size: 0.68rem;
+}
+.ai-widget-form-footer .ai-widget-status {
+  flex: 1;
+  line-height: 1.45;
 }
 .ai-widget-form-footer button {
   flex: 0 0 auto;
