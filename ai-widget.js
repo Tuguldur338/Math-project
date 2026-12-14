@@ -60,13 +60,27 @@
   let selectedImage = null;
   const MAX_SOURCE_IMAGE_BYTES = 20 * 1024 * 1024;
   const MAX_IMAGE_DATA_LENGTH = 1400000;
-  const apiUrl =
-    location.port === "5500" &&
-    ["localhost", "127.0.0.1"].includes(location.hostname)
-      ? "http://127.0.0.1:3000/api/ask"
-      : "/api/ask";
+  const isLocalhost = ["localhost", "127.0.0.1"].includes(location.hostname);
+  const isLocalLiveServer = location.port === "5500" && isLocalhost;
+  const apiUrl = isLocalLiveServer
+    ? "http://127.0.0.1:3000/api/ask"
+    : "/api/ask";
   let history = [];
   let isSending = false;
+
+  function getApiConnectionError() {
+    if (isLocalLiveServer || isLocalhost) {
+      return "Can't reach the local AI server. Start or restart it with `node server.js` in the Math folder.";
+    }
+    return "Can't reach this site's AI service. Check the deployment and the /api/ask function.";
+  }
+
+  function getMissingApiError() {
+    if (isLocalhost) {
+      return "The local AI API route wasn't found. Start Math Lab with `node server.js` and open http://localhost:3000.";
+    }
+    return "This deployment is missing its /api/ask function. Deploy the latest project code and check the deployment logs.";
+  }
 
   function appendMessage(role, content, image) {
     const message = document.createElement("article");
@@ -285,14 +299,10 @@
           }),
         });
       } catch {
-        throw new Error(
-          "Can't reach the AI server at 127.0.0.1:3000. Start it with `node server.js` and set GEMINI_API_KEY.",
-        );
+        throw new Error(getApiConnectionError());
       }
       if (!(response.headers.get("content-type") || "").includes("application/json")) {
-        throw new Error(
-          "The AI API wasn't found. Start Math Lab with `node server.js` and open http://localhost:3000.",
-        );
+        throw new Error(getMissingApiError());
       }
       let data;
       try {
